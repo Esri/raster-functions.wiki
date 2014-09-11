@@ -1,9 +1,17 @@
 ## Python Raster Function
 
-## `.getParameterInfo()`
+XXX. 
+Class name defaults to module name unless specified in the Python Adapter function's property page.
+
+___
+### `.getParameterInfo()`
+
+`Required`
+
 This method returns information on each parameter to your function as a list of dictionaries. 
 
-## `.updateConfiguration()`
+___
+### `.getConfiguration()`
 This method can manage how the output raster is pre-constructed gets. This method, if defined, controls aspects of parent dataset based on all scalar (non-raster) user inputs. It's invoked after `.getParameterInfo()` but before `.updateRasterInfo()`. 
 
 It returns a dictionary describing the configuration. These are the recognized configuration attributes:
