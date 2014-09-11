@@ -1,10 +1,15 @@
 * [[Home]] 
+
 * [[Getting Started]]
+
 * [[Using Raster Functions and Templates|UsingFunctions]]
+
 * [[Writing a Python Raster Function|PythonRasterFunction]]
-  * [[getConfiguration|PythonRasterFunction#getConfiguration]]
-  * [[updateRasterInfo|PythonRasterFunction#updateRasterInfo]]
-  * [[updatePixels|PythonRasterFunction#updatePixels]]
-  * [[updateKeyMetadata|PythonRasterFunction#updateKeyMetadata]]
-  * [[isLicensed|PythonRasterFunction#isLicensed]]
+  * [[getParameterInfo|PythonRasterFunction#getparameterinfo]]
+  * [[getConfiguration|PythonRasterFunction#getconfiguration]]
+  * [[updateRasterInfo|PythonRasterFunction#updaterasterinfo]]
+  * [[updatePixels|PythonRasterFunction#updatepixels]]
+  * [[updateKeyMetadata|PythonRasterFunction#updatekeymetadata]]
+  * [[isLicensed|PythonRasterFunction#islicensed]]
+
 * [[Creating Function Templates]]
