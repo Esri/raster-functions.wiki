@@ -1,0 +1,60 @@
+## Python Raster Function
+
+## `.getParameterInfo()`
+This method returns information on each parameter to your function as a list of dictionaries. 
+
+## `.updateConfiguration()`
+This method can manage how the output raster is pre-constructed gets. This method, if defined, controls aspects of parent dataset based on all scalar (non-raster) user inputs. It's invoked after `.getParameterInfo()` but before `.updateRasterInfo()`. 
+
+It returns a dictionary describing the configuration. These are the recognized configuration attributes:
+
+>#####`extractBands`
+`Optional` `Tuple(int)`
+
+A tuple containing indexes of bands of the input raster that need to be extracted. The first band has index 0. 
+If unspecified, all bands of the input raster are available in `.updatePixels()`
+
+
+>#####`compositeRasters`
+>`Optional` `Boolean` Default: `False`
+
+A boolean indicating whether all input rasters are composited as a single multi-band raster.
+If set to True, a raster by the name 'compositeraster' is available in updateRasterInfo() and .updatePixels().
+
+
+>#####`inheritProperties`
+>`Optional` `Integer`
+
+Bitwise-OR'd integer that indicates the set of input raster properties that are inherited by the output raster. 
+If unspecified, all properties are inherited. These are the recognized values:
+
+|Value|Description|
+|:---|:---|
+|1|Pixel type|
+|2|NoData|
+|4|Dimensions (spatial reference, extent, and cell-size)
+|8|Resampling type|
+
+
+>#####`invalidateProperties`
+>`Optional` `Integer`
+
+Bitwise-OR'd integer that indicates the set of properties of the parent dataset that needs 
+                                    to be invalidated. If unspecified, no property gets invalidated.
+                                    These are the recognized values:
+                                    . 1: XForm stored by the function raster dataset.
+                                    . 2: Statistics stored by the function raster dataset.
+                                    . 4: Histogram stored by the function raster dataset.
+                                    . 8: The key properties stored by the function raster dataset.
+
+
+>#####`padding`
+>`Optional` `Integer`
+
+The number of extra pixels needed on each side of input pixel blocks.
+
+
+>#####`inputMask`
+>`Optional` `Boolean`
+
+Boolean indicating whether NoData mask arrays associated with all input rasters are needed by this function for proper construction of output pixels and mask. If set to True, the input masks are made available in the pixelBlocks keyword argument in .updatePixels(). For improved performance, input masks are not made available if attribute is unspecified.
