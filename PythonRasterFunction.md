@@ -254,30 +254,56 @@ For a single-band pixel block, the tuple contains two ints (rows, columns).
 For multi-band output raster, the tuple defines a three-dimensional array (bands, rows, columns).
 The shape associated with the outgoing pixel block and mask must match this argument's value.
 
+>#####`props`
 
->#####`props: A dictionary containing properties that define the output raster from which 
+A dictionary containing properties that define the output raster from which 
 a pixel block--of dimension and location is defined by the 'shape' and 'tlc' arguments--is being requested.
 
 These are the available attributes in this dictionary:
 
->#####`extent: Tuple(4 x floats) representing XMin, YMin, XMax, YMax values of the output 
-raster's map coordinates.
+*>#####`extent`
+*>`Tuple(4 x floats)`
 
-pixelType: String representation of pixel type of the raster. These are the allowed values:
+representing XMin, YMin, XMax, YMax values of the output raster's map coordinates.
+
+*>#####`pixelType`
+`String` 
+
+representation of pixel type of the raster. These are the allowed values:
   {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} 
 as described [here](http://docs.scipy.org/doc/numpy/reference/arrays.interface.html)
 
-. spatialReference: Int representing the EPSG code of the output raster's map coordinate system.
-. cellSize: Tuple(2 x floats) representing cell-size in the x- and y-direction.                
-. width: Number of columns of pixels in the output raster.
-. height: Number of rows of pixels in the output raster.
-. noData: TODO.
-. pixelBlocks: Keyword argument containing pixels and mask associated with each input raster.
+*>#####`spatialReference` 
+>`Int` 
+
+representing the EPSG code of the output raster's map coordinate system.
+
+*>#####`cellSize`
+`Tuple(2 x floats)`
+representing cell-size in the x- and y-direction.                
+
+*>#####`width`
+>`Integer`
+Number of columns of pixels in the output raster.
+
+*>#####`height`: Number of rows of pixels in the output raster.
+>`Integer`
+
+*>#####`noData`
+>`Tuple(numeric)`
+
+TODO 
+
+*>#####`pixelBlocks`
+
+Keyword argument containing pixels and mask associated with each input raster.
+
                             
-For a raster parameter with dataType='raster' and name='x', pixelBlocks['x_pixels'] and 
-pixelBlocks['x_mask'] are numpy.ndarrays of pixel and mask values for that input raster. 
-For a parameter of type rasters (dataType='rasters'), these are tuples of ndarrays--one entry per raster.
-The arrays are three-dimensional for multiband rasters. 
+For a raster parameter with `dataType`=`'raster'` and `name`=`'x'`, `pixelBlocks['x_pixels']` and 
+`pixelBlocks['x_mask']` are numpy.ndarrays of pixel and mask values for that input raster. 
+For a parameter of type rasters (`dataType`=`'rasters'`), these are tuples of ndarrays--one entry per raster.
+
+The arrays are three-dimensional for multi-band rasters. 
 
 #### Note
 * The pixelBlocks dictionary does not contain any scalars parameters.
