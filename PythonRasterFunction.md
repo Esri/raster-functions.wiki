@@ -261,40 +261,21 @@ a pixel block--of dimension and location is defined by the 'shape' and 'tlc' arg
 
 These are the available attributes in this dictionary:
 
-*>#####`extent`
-*>`Tuple(4 x floats)`
+* `extent`: `Tuple(4 x floats)` representing XMin, YMin, XMax, YMax values of the output raster's map coordinates.
 
-representing XMin, YMin, XMax, YMax values of the output raster's map coordinates.
+* `pixelType`: `String` representation of pixel type of the raster. These are the allowed values: {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} as described [here](http://docs.scipy.org/doc/numpy/reference/arrays.interface.html)
 
-*>#####`pixelType`
-`String` 
+* `spatialReference`: `Int` representing the EPSG code of the output raster's map coordinate system.
 
-representation of pixel type of the raster. These are the allowed values:
-  {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} 
-as described [here](http://docs.scipy.org/doc/numpy/reference/arrays.interface.html)
+* `cellSize`: `Tuple(2 x floats)` representing cell-size in the x- and y-direction.
 
-*>#####`spatialReference` 
->`Int` 
+* `width`: `Integer` representing number of columns of pixels in the output raster.
 
-representing the EPSG code of the output raster's map coordinate system.
+* `height`: `Integer` representing number of rows of pixels in the output raster.
 
-*>#####`cellSize`
-`Tuple(2 x floats)`
-representing cell-size in the x- and y-direction.                
+* `noData`: `Tuple(numeric)` TODO 
 
-*>#####`width`
->`Integer`
-Number of columns of pixels in the output raster.
-
-*>#####`height`: Number of rows of pixels in the output raster.
->`Integer`
-
-*>#####`noData`
->`Tuple(numeric)`
-
-TODO 
-
-*>#####`pixelBlocks`
+>#####`pixelBlocks`
 
 Keyword argument containing pixels and mask associated with each input raster.
 
@@ -423,3 +404,4 @@ def isLicensed(self, **productInfo):
         'extension': 'Image'
     }
 ```
+
