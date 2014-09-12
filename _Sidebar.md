@@ -13,3 +13,6 @@
   * [[isLicensed|PythonRasterFunction#islicensed]]
 
 * [[Creating Function Templates]]
+
+* [[Performance]]
+
