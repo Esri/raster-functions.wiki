@@ -222,3 +222,148 @@ Tuple of statistics values. Each entry in the tuple is a dictionary containing t
 |`skipFactorX`|`Int`|Number of horizontal pixels between samples when calculating statistics.
 |`skipFactorY`|`Int`|Number of vertical pixels between samples when calculating statistics.
 
+#### Note:
+* The tuple in `cellSize` and `maximumCellSize` attributes can be used to construct an `arcpy.Point` object.
+* The tuple in extent, nativeExtent and origin attributes can be used to construct an `arcpy.Extent` object.
+* The EPSG code in `nativeSpatialReference` and `spatialReference` attributes can be used to construct an  `arcpy.SpatialReference` object.
+
+#### Returns
+
+A dictionary containing output raster info. 
+This method can update the values of the dictionary in `kwargs['output_info']` depending on the kind of operation in `.updatePixels()`
+
+
+___
+### `.updatePixels()`
+
+This method can provide output pixels based on pixel blocks associated with all input rasters. 
+A python raster function that doesn't actively modify output pixel values doesn't need to define this method. 
+
+
+#### Arguments
+
+>#####`tlc` 
+>`Tuple(2 x floats)`
+
+representing the coordinates of the top-left corner of the pixel request.
+ 
+>#####`shape`
+`Tuple(ints)` 
+  
+representing the shape of ndarray that defines the output pixel block. 
+For a single-band pixel block, the tuple contains two ints (rows, columns). 
+For multi-band output raster, the tuple defines a three-dimensional array (bands, rows, columns).
+The shape associated with the outgoing pixel block and mask must match this argument's value.
+
+
+>#####`props: A dictionary containing properties that define the output raster from which 
+a pixel block--of dimension and location is defined by the 'shape' and 'tlc' arguments--is being requested.
+
+These are the available attributes in this dictionary:
+
+>#####`extent: Tuple(4 x floats) representing XMin, YMin, XMax, YMax values of the output 
+raster's map coordinates.
+
+pixelType: String representation of pixel type of the raster. These are the allowed values:
+  {'t1', 't2', 't4', 'i1', 'i2', 'i4', 'u1', 'u2', 'u4', 'f4', 'f8'}
+  cf: http://docs.scipy.org/doc/numpy/reference/arrays.interface.html
+. spatialReference: Int representing the EPSG code of the output raster's map coordinate system.
+. cellSize: Tuple(2 x floats) representing cell-size in the x- and y-direction.                
+. width: Number of columns of pixels in the output raster.
+. height: Number of rows of pixels in the output raster.
+. noData: TODO.
+. pixelBlocks: Keyword argument containing pixels and mask associated with each input raster.
+                            
+For a raster parameter with dataType='raster' and name='x', pixelBlocks['x_pixels'] and 
+pixelBlocks['x_mask'] are numpy.ndarrays of pixel and mask values for that input raster. 
+For a parameter of type rasters (dataType='rasters'), these are tuples of ndarrays--one entry per raster.
+The arrays are three-dimensional for multiband rasters. 
+
+#### Note
+* The pixelBlocks dictionary does not contain any scalars parameters.
+
+#### Returns
+A dictionary with a numpy array containing pixel values in the `output_pixels` key and, optionally, an array representing the mask in the `output_mask` key. 
+The shape of both arrays must match the `shape` argument. 
+
+___
+### `.updateKeyMetadata()`
+
+This method can update dataset-level or band-level key metadata. When a request for a dataset's key metadata is made, 
+this method (if present) allows the python raster function to invalidate or overwrite specific requests. 
+
+#### Arguments
+
+>#####`names`
+A tuple containing names of the properties being requested. An empty tuple indicates that all properties are being requested. 
+
+>#####`bandIndex'
+A zero-based integer representing the raster band for which key metadata is being requested.  bandIndex == -1 indicates that the request is for dataset-level key properties.
+
+>#####`keyMetadata`
+Keyword argument containing all currently known metadata (or a subset as defined by the names tuple). 
+
+####Returns
+The updated keyMetadata dictionary.
+
+
+___
+### `.isLicensed(): 
+
+This method, if defined, indicates whether this python raster function is licensed to execute. 
+This method is invoked soon after the function object is constructed. It enables the python
+raster function to halt execution--given information about the parent product and the context of execution. 
+It also allows the function to, optionally, indicate the expected product-level and the extension that 
+must be available before execution can proceed.  
+
+#### Arguments
+
+The productInfo keyword argument describes the current execution environment. It contains the following attributes:
+
+>#####`productName` String representing the name of the product {'Desktop', 'Server', 'Engine', ...}
+>#####`version` The version string associated with the product
+>#####`path` String conntaining the installation path of the product.
+>#####`major` An integer representing the major version number of the product
+>#####`minor` A floating-point number representing the minor version number of the product
+>#####`build` An integer represening the build number associated with the product.
+>#####`spNumber` An integer representing the service pack number, if applicable.
+>#####`spBuild` An integer representing the service pack build, if applicable.
+
+#### Returns
+A dictionary containing an attribute that indicates whether licensing checks specific to this 
+python raster function has passed--and, optional attributes that control additional licensing checks 
+enforced by the Python Adapter:
+
+>#####`okToRun`
+>`Required` `Boolean`
+
+indicating whether it's OK to proceed with the use of this raster function object. 
+This attribute must be present and, specifically, set to False for execution to halt. 
+Otherwise, it's assumed to be True (and, that it's OK to proceed). 
+
+>#####`message`
+>`Optional` `String` representing the message to be displayed to the user or logged 
+                when okToRun is False.
+>#####`productLevel`
+`Optional` `String`
+representing the product license-level expected from the parent application. 
+Allowed values include {`'Basic'`, `'Standard'`, `'Advanced'`}. 
+
+>#####`extension`
+>`Optional` `String` 
+representing the name of the extension that must be available before the Python Adapter is allowed to use this raster function. 
+The set of recognized extension names are enumerated [here](http://resources.arcgis.com/en/help/main/10.2/index.html#//002z0000000z000000). 
+
+```python
+def isLicensed(self, **productInfo): 
+    major = productInfo.get('major', 0) 
+    minor = productInfo.get('minor', 0.0) 
+    build = productInfo.get('build', 0)
+
+    return {
+        'okToRun': major >= 10 and minor >= 3.0 and build >= 4276,
+        'message': "The python raster function is only compatible with ArcGIS 10.3 build 4276",
+        'productLevel': 'Standard', 
+        'extension': 'Image'
+    }
+```
