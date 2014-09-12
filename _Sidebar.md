@@ -4,7 +4,7 @@
 
 * [[Using Raster Functions and Templates|UsingFunctions]]
 
-* [[Writing a Python Raster Function|PythonRasterFunction]]
+* [[Writing a Python Raster Function|PythonRasterFunction#python-raster-function]]
   * [[getParameterInfo|PythonRasterFunction#getparameterinfo]]
   * [[getConfiguration|PythonRasterFunction#getconfiguration]]
   * [[updateRasterInfo|PythonRasterFunction#updaterasterinfo]]
