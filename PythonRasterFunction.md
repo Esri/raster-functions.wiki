@@ -118,32 +118,107 @@ If <rasterName> represents a parameter of type rasters (dataType='rasters'), the
 
 These are the properties associated with a raster information:
 
-|Property|Data Type|Description|
+>#####`bandCount` 
+>`Integer`
+
+Representing the number of bands in the raster. 
+
+>#####`pixelType` 
+>`String`
+
+representation of pixel type of the raster. These are the allowed values: {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} cf: http://docs.scipy.org/doc/numpy/reference/arrays.interface.html
+
+>#####`noData` 
+>`ndarray(<bandCount> x <dtype>)`
+
+An array of one value per raster band representing NoData.
+
+
+>#####`cellSize` 
+>`Tuple(2 x floats)`
+
+representing cell-size in the x- and y-direction.
+
+
+>#####`nativeExtent` 
+>`Tuple(4 x floats)`
+
+representing XMin, YMin, XMax, YMax values of the native image coordinates.
+
+
+>#####`nativeSpatialReference` 
+>`Int`
+
+representing the EPSG code of the native image coordinate system.
+
+
+>#####`geodataXform` 
+>`String`
+
+representation of the associated XForm between native image and map coordinate systems.
+
+
+>#####`extent` 
+>`Tuple(4 x floats)`
+
+representing XMin, YMin, XMax, YMax values of the map coordinates.
+
+
+>#####`spatialReference` 
+>`Int`
+
+representing the EPSG code of the raster's map coordinate system.
+
+
+>#####`colormap` 
+>`Tuple(ndarray(int32), 3 x ndarray(uint8))`
+
+A tuple of four arrays where the first array contains 32-bit integers corresponding to pixel values in the indexed raster. The subsequent three arrays contain unsigned 8-bit integers corresponding to the Red, Green, and Blue components of the mapped color. The sizes of all arrays must match and correspond to the number of colors in the RGB image. 
+
+
+>#####`rasterAttributeTable` 
+>`Tuple(String, Tuple(Strings))`
+
+A tuple of a string representing the path of the attribute table, and another tuple representing field names. Use the information in this tuple with arcpy.da.TableToNumPyArray() to access the values.
+
+
+>#####`levelOfDetails` 
+>`Int`
+
+The number of level of details in the input raster.
+
+
+>#####`origin` 
+>`Tuple(Floats)`
+
+Tuple of x- and y-coordinate of the origin. 
+
+
+>#####`resampling` 
+>`Boolean`
+
+
+>#####`bandSelection` 
+>`Boolean`
+
+
+>#####`histogram` 
+>`Tuple(numpy.ndarrays)`
+
+Tuple where each entry is an array of histogram values of a band.
+
+
+>#####`statistics` 
+>`Tuple(dicts)`
+
+Tuple of statistics values. Each entry in the tuple is a dictionary containing the following attributes of band statistics:
+
+|Attribute|Data Type|Description|
 |:---|:---|:---|
-|bandCount|`Integer`|representing the number of bands in the raster. 
-|pixelType|`String`|representation of pixel type of the raster. These are the allowed values: {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} cf: http://docs.scipy.org/doc/numpy/reference/arrays.interface.html
-|noData|`ndarray(<bandCount> x <dtype>)`|An array of one value per raster band representing NoData.
-|cellSize|`Tuple(2 x floats)`|representing cell-size in the x- and y-direction.
-|nativeExtent|`Tuple(4 x floats)`|representing XMin, YMin, XMax, YMax values of the native image coordinates.
-|nativeSpatialReference|`Int`|representing the EPSG code of the native image coordinate system.
-|geodataXform|`String`|representation of the associated XForm between native image and map coordinate systems.
-|extent|`Tuple(4 x floats)`|representing XMin, YMin, XMax, YMax values of the map coordinates.
-|spatialReference|`Int`|representing the EPSG code of the raster's map coordinate system.
-|colormap|`Tuple(ndarray(int32), 3 x ndarray(uint8))`|A tuple of four arrays where the first array contains 32-bit integers corresponding to pixel values in the indexed raster. The subsequent three arrays contain unsigned 8-bit integers corresponding to the Red, Green, and Blue components of the mapped color. The sizes of all arrays must match and correspond to the number of colors in the RGB image. 
-|rasterAttributeTable|`Tuple(String, Tuple(Strings))`|A tuple of a string representing the path of the attribute table, and another tuple representing field names. Use the information in this tuple with arcpy.da.TableToNumPyArray() to access the values.
-|levelOfDetails|`Int`|The number of level of details in the input raster.
-|origin|`Tuple(Floats)`|Tuple of x- and y-coordinate of the origin. 
-|resampling|`Boolean`|
-|bandSelection|`Boolean`|
-|histogram|`Tuple(numpy.ndarrays)`|Tuple where each entry is an array of histogram values of a band.
-|statistics|`Tuple(dicts)`|Tuple of statistics values. Each entry in the tuple is a dictionary containing the following attributes of band statistics:
+|`minimum`|`Float`|Approximate lowest value.
+|`maximum`|`Float`|Approximate highest value.
+|`mean`|`Float`|Approximate average value.
+|`standardDeviation`|`Float`|Approximate measure of spread of values about the mean. 
+|`skipFactorX`|`Int`|Number of horizontal pixels between samples when calculating statistics.
+|`skipFactorY`|`Int`|Number of vertical pixels between samples when calculating statistics.
 
-
-
-. minimum: `Float`. Approximate lowest value.
-. maximum: `Float`. Approximate highest value.
-. mean: `Float`. Approximate average value.
-. standardDeviation: `Float`. Approximate measure of spread of values about the mean. 
-. skipFactorX: `Int`. Number of horizontal pixels between samples when calculating statistics.
-. skipFactorY: `Int`. Number of vertical pixels between samples when calculating statistics.
-                              
