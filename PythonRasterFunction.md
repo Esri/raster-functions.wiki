@@ -239,7 +239,6 @@ ___
 This method can provide output pixels based on pixel blocks associated with all input rasters. 
 A python raster function that doesn't actively modify output pixel values doesn't need to define this method. 
 
-
 #### Arguments
 
 >#####`tlc` 
@@ -265,8 +264,9 @@ These are the available attributes in this dictionary:
 raster's map coordinates.
 
 pixelType: String representation of pixel type of the raster. These are the allowed values:
-  {'t1', 't2', 't4', 'i1', 'i2', 'i4', 'u1', 'u2', 'u4', 'f4', 'f8'}
-  cf: http://docs.scipy.org/doc/numpy/reference/arrays.interface.html
+  {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} 
+as described [here](http://docs.scipy.org/doc/numpy/reference/arrays.interface.html)
+
 . spatialReference: Int representing the EPSG code of the output raster's map coordinate system.
 . cellSize: Tuple(2 x floats) representing cell-size in the x- and y-direction.                
 . width: Number of columns of pixels in the output raster.
@@ -295,20 +295,22 @@ this method (if present) allows the python raster function to invalidate or over
 #### Arguments
 
 >#####`names`
+
 A tuple containing names of the properties being requested. An empty tuple indicates that all properties are being requested. 
 
->#####`bandIndex'
+>#####`bandIndex`
+
 A zero-based integer representing the raster band for which key metadata is being requested.  bandIndex == -1 indicates that the request is for dataset-level key properties.
 
 >#####`keyMetadata`
+
 Keyword argument containing all currently known metadata (or a subset as defined by the names tuple). 
 
 ####Returns
 The updated keyMetadata dictionary.
 
-
 ___
-### `.isLicensed(): 
+### `.isLicensed()`
 
 This method, if defined, indicates whether this python raster function is licensed to execute. 
 This method is invoked soon after the function object is constructed. It enables the python
@@ -320,14 +322,38 @@ must be available before execution can proceed.
 
 The productInfo keyword argument describes the current execution environment. It contains the following attributes:
 
->#####`productName` String representing the name of the product {'Desktop', 'Server', 'Engine', ...}
->#####`version` The version string associated with the product
->#####`path` String conntaining the installation path of the product.
->#####`major` An integer representing the major version number of the product
->#####`minor` A floating-point number representing the minor version number of the product
->#####`build` An integer represening the build number associated with the product.
->#####`spNumber` An integer representing the service pack number, if applicable.
->#####`spBuild` An integer representing the service pack build, if applicable.
+>#####`productName` 
+
+String representing the name of the product {'Desktop', 'Server', 'Engine', ...}
+
+>#####`version` 
+
+The version string associated with the product
+
+>#####`path` 
+
+String conntaining the installation path of the product.
+
+>#####`major` 
+
+An integer representing the major version number of the product
+
+>#####`minor` 
+
+A floating-point number representing the minor version number of the product
+
+>#####`build` 
+
+An integer represening the build number associated with the product.
+
+>#####`spNumber` 
+
+An integer representing the service pack number, if applicable.
+
+>#####`spBuild`
+
+An integer representing the service pack build, if applicable.
+
 
 #### Returns
 A dictionary containing an attribute that indicates whether licensing checks specific to this 
@@ -342,17 +368,21 @@ This attribute must be present and, specifically, set to False for execution to 
 Otherwise, it's assumed to be True (and, that it's OK to proceed). 
 
 >#####`message`
->`Optional` `String` representing the message to be displayed to the user or logged 
-                when okToRun is False.
+>`Optional` `String` 
+
+Representing the message to be displayed to the user or logged 
+when okToRun is False.
+
 >#####`productLevel`
 `Optional` `String`
+
 representing the product license-level expected from the parent application. 
 Allowed values include {`'Basic'`, `'Standard'`, `'Advanced'`}. 
 
 >#####`extension`
 >`Optional` `String` 
-representing the name of the extension that must be available before the Python Adapter is allowed to use this raster function. 
-The set of recognized extension names are enumerated [here](http://resources.arcgis.com/en/help/main/10.2/index.html#//002z0000000z000000). 
+
+representing the name of the extension that must be available before the Python Adapter is allowed to use this raster function. The set of recognized extension names are enumerated [here](http://resources.arcgis.com/en/help/main/10.2/index.html#//002z0000000z000000). 
 
 ```python
 def isLicensed(self, **productInfo): 
