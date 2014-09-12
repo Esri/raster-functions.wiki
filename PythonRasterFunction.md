@@ -87,9 +87,18 @@ The number of extra pixels needed on each side of input pixel blocks.
 Boolean indicating whether NoData mask arrays associated with all input rasters are needed by this function for proper construction of output pixels and mask. If set to True, the input masks are made available in the pixelBlocks keyword argument in .updatePixels(). For improved performance, input masks are not made available if attribute is unspecified.
 
 ___
-### `.updateRasterInfo(self, **kwargs)`
+### `.updateRasterInfo()`
 This method, if defined, updates information that defines the output raster. It's invoked after `.getConfiguration()` 
 and each time the *dataset* containing the *python raster function* is initialized. 
+
+```Python
+def updateRasterInfo(self, **kwargs):
+    kwargs['output_info']['bandCount'] = 1      # output is a single band raster
+    kwargs['output_info']['statistics'] = ({'minimum': 0.0, 'maximum': 180}, )  # we know something about the stats of the outgoing HeatIndex raster. 
+    kwargs['output_info']['histogram'] = ()     # we know nothing about the histogram of the outgoing raster.
+    kwargs['output_info']['pixelType'] = 'f4'   # bit-depth of the outgoing HeatIndex raster based on user-specified parameters
+    return kwargs
+```
 
 The keyword argument `kwargs` contains all user-specified scalar values and information associated with each input rasters.
 Use `kwargs['x']` to obtain the user-specified value of the scalar whose `name` attribute is `x` in the `.getParameterInfo()`.
