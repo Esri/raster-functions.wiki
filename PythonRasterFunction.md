@@ -10,6 +10,28 @@ ___
 
 This method returns information on each parameter to your function as a list of dictionaries. 
 
+```Python
+def getParameterInfo(self):
+    return [
+        {
+            'name': 'raster',
+            'dataType': 'raster',
+            'value': None,
+            'required': True,
+            'displayName': "Raster",
+            'description': "The primary multi-band input raster containing red and infrared bands."
+        },
+        {
+            'name': 'method',
+            'dataType': 'string',
+            'value': 'Colormap',
+            'required': False,
+            'domain': ('Raw', 'Grayscale', 'Colormap'),
+            'displayName': "Output Image Type",
+            'description': "The type of output expected from this function. Specify Raw for scientific analysis. Pick Grayscale or Colomap for visualization."
+        },
+    ]
+```
 ___
 ### `.getConfiguration()`
 This method can manage how the output raster is pre-constructed gets. This method, if defined, controls aspects of parent dataset based on all scalar (non-raster) user inputs. It's invoked after `.getParameterInfo()` but before `.updateRasterInfo()`. 
