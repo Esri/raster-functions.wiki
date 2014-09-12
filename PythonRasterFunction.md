@@ -60,10 +60,10 @@ If unspecified, all properties are inherited. These are the recognized values:
 
 |Value|Description|
 |:---|:---|
-|1|Pixel type|
-|2|NoData|
-|4|Dimensions (spatial reference, extent, and cell-size)
-|8|Resampling type|
+|`1`|Pixel type|
+|`2`|NoData|
+|`4`|Dimensions (spatial reference, extent, and cell-size)
+|`8`|Resampling type|
 
 
 >#####`invalidateProperties`
