@@ -1,9 +1,9 @@
 ## Python Raster Function
 
-This section describes methods that must be implemented by a Python class to be accepted by 
-the Python Adapter as a raster function. These methods allow ArcGIS and the end-user 
-to have a "conversation" with your raster function towards obtaining 
-updated properties, pixel values, mask, or metadata associated with processed raster.
+This section describes methods that must be implemented by a class to be accepted by 
+the *Python Adapter* as a raster function. These methods enables ArcGIS and the end-user 
+to have a "conversation" with your raster function towards obtaining updated 
+properties, pixel values, mask, and key metadata associated with the processed raster.
 
 ___
 ### `.getParameterInfo()`
@@ -29,7 +29,8 @@ Used in Python Adapter function's property page and other UI components
 * `domain`: `Tuple(Strings)` representing the set of allowed values for this parameter. 
 If specified, the property page shows a drop-down list pre-populated with these values. 
 This attribute is applicable only to parameters where `dataType='string'`.
-* `description`: `String` containing details on this parameter that's displayed as a tooltip in Python Adapter function's property page.
+* `description`: `String` containing details on this parameter that's displayed as a tooltip in 
+the Python Adapter function's property page.
 
 
 ```Python
@@ -162,37 +163,40 @@ representation of pixel type of the raster.
 These are the allowed values: {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} 
 as described [here](http://docs.scipy.org/doc/numpy/reference/arrays.interface.html)
 
-* `noData`: `ndarray(<bandCount> x <dtype>:
+* `noData`: `ndarray(<bandCount> x <dtype>)`:
 An array of one value per raster band representing NoData.
 
-* `cellSize`: `Tuple(2 x floats):
+* `cellSize`: `Tuple(2 x Floats)`:
 representing cell-size in the x- and y-direction.
 
-* `nativeExtent`: `Tuple(4 x floats):
+* `nativeExtent`: `Tuple(4 x Floats)`:
 representing XMin, YMin, XMax, YMax values of the native image coordinates.
 
-* `nativeSpatialReference`: `Int`:
+* `nativeSpatialReference`: `Integer`:
 representing the EPSG code of the native image coordinate system.
 
 * `geodataXform`: `String`:
 representation of the associated XForm between native image and map coordinate systems.
 
-* `extent`: `Tuple(4 x floats):
+* `extent`: `Tuple(4 x Floats)`:
 representing XMin, YMin, XMax, YMax values of the map coordinates.
 
-* `spatialReference`: `Int`:
+* `spatialReference`: `Integer`:
 representing the EPSG code of the raster's map coordinate system.
 
-* `colormap`: `Tuple(ndarray(int32), 3 x ndarray(uint8):
-A tuple of four arrays where the first array contains 32-bit integers corresponding to pixel values in the indexed raster. The subsequent three arrays contain unsigned 8-bit integers corresponding to the Red, Green, and Blue components of the mapped color. The sizes of all arrays must match and correspond to the number of colors in the RGB image. 
+* `colormap`: `Tuple(ndarray(int32), 3 x ndarray(uint8)`:
+A tuple of four arrays where the first array contains 32-bit integers corresponding to pixel values in the indexed raster. 
+The subsequent three arrays contain unsigned 8-bit integers corresponding to the Red, Green, and Blue components of the mapped color. 
+The sizes of all arrays must match and correspond to the number of colors in the RGB image. 
 
-* `rasterAttributeTable`: `Tuple(String, Tuple(Strings):
-A tuple of a string representing the path of the attribute table, and another tuple representing field names. Use the information in this tuple with arcpy.da.TableToNumPyArray() to access the values.
+* `rasterAttributeTable`: `Tuple(String, Tuple(Strings)`:
+A tuple of a string representing the path of the attribute table, and another tuple representing field names. 
+Use the information in this tuple with arcpy.da.TableToNumPyArray() to access the values.
 
-* `levelOfDetails`: `Int`:
+* `levelOfDetails`: `Integer`:
 The number of level of details in the input raster.
 
-* `origin`: `Tuple(Floats):
+* `origin`: `Tuple(Floats)`:
 Tuple of x- and y-coordinate of the origin. 
 
 * `resampling`: `Boolean`:
@@ -201,10 +205,10 @@ TODO
 * `bandSelection`: `Boolean`:
 TODO
 
-* `histogram`: `Tuple(numpy.ndarrays):
+* `histogram`: `Tuple(<bandCount> x numpy.ndarray)`:
 Tuple where each entry is an array of histogram values of a band.
 
-* `statistics`: `Tuple(dicts):
+* `statistics`: `Tuple(<bandCount> x Dictionary)`:
 Tuple of statistics values. Each entry in the tuple is a dictionary containing the following attributes of band statistics:
 
 |Attribute|Data Type|Description|
@@ -213,8 +217,8 @@ Tuple of statistics values. Each entry in the tuple is a dictionary containing t
 |`maximum`|`Float`|Approximate highest value.
 |`mean`|`Float`|Approximate average value.
 |`standardDeviation`|`Float`|Approximate measure of spread of values about the mean. 
-|`skipFactorX`|`Int`|Number of horizontal pixels between samples when calculating statistics.
-|`skipFactorY`|`Int`|Number of vertical pixels between samples when calculating statistics.
+|`skipFactorX`|`Integer`|Number of horizontal pixels between samples when calculating statistics.
+|`skipFactorY`|`Integer`|Number of vertical pixels between samples when calculating statistics.
 
 #### Note:
 * The tuple in `cellSize` and `maximumCellSize` attributes can be used to construct an `arcpy.Point` object.
@@ -236,7 +240,7 @@ A python raster function that doesn't actively modify output pixel values doesn'
 #### Arguments
 
 >#####`tlc` 
->`Tuple(2 x floats)`
+>`Tuple(2 x Floats)`
 
 representing the coordinates of the top-left corner of the pixel request.
  
@@ -256,21 +260,21 @@ a pixel block--of dimension and location is defined by the `shape` and `tlc` arg
 
 These are the available attributes in this dictionary:
 
-* `extent`: `Tuple(4 x floats)` representing XMin, YMin, XMax, YMax values of the output raster's map coordinates.
+* `extent`: `Tuple(4 x Floats)` representing XMin, YMin, XMax, YMax values of the output raster's map coordinates.
 
 * `pixelType`: `String` representation of pixel type of the raster. 
 These are the allowed values: {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} 
 as described [here](http://docs.scipy.org/doc/numpy/reference/arrays.interface.html)
 
-* `spatialReference`: `Int` representing the EPSG code of the output raster's map coordinate system.
+* `spatialReference`: `Integer` representing the EPSG code of the output raster's map coordinate system.
 
-* `cellSize`: `Tuple(2 x floats)` representing cell-size in the x- and y-direction.
+* `cellSize`: `Tuple(2 x Floats)` representing cell-size in the x- and y-direction.
 
 * `width`: `Integer` representing number of columns of pixels in the output raster.
 
 * `height`: `Integer` representing number of rows of pixels in the output raster.
 
-* `noData`: `Tuple(numeric)` TODO 
+* `noData`: `Tuple(Numeric)` TODO 
 
 >#####`pixelBlocks`
 `dictionary` 
@@ -288,7 +292,8 @@ The arrays are three-dimensional for multi-band rasters.
 Those are only available in `.getConfiguration()` or `.updateRasterInfo()`.
 
 #### Returns
-A dictionary with a numpy array containing pixel values in the `output_pixels` key and, optionally, an array representing the mask in the `output_mask` key. 
+A dictionary with a numpy array containing pixel values in the `output_pixels` key and, 
+optionally, an array representing the mask in the `output_mask` key. 
 The shape of both arrays must match the `shape` argument. 
 
 ___
