@@ -263,7 +263,8 @@ These are the available attributes in this dictionary:
 
 * `extent`: `Tuple(4 x floats)` representing XMin, YMin, XMax, YMax values of the output raster's map coordinates.
 
-* `pixelType`: `String` representation of pixel type of the raster. These are the allowed values: {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} as described [here](http://docs.scipy.org/doc/numpy/reference/arrays.interface.html)
+* `pixelType`: `String` representation of pixel type of the raster. 
+These are the allowed values: {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} as described [here](http://docs.scipy.org/doc/numpy/reference/arrays.interface.html)
 
 * `spatialReference`: `Int` representing the EPSG code of the output raster's map coordinate system.
 
@@ -280,9 +281,9 @@ These are the available attributes in this dictionary:
 Keyword argument containing pixels and mask associated with each input raster.
 
                             
-For a raster parameter with `dataType`=`'raster'` and `name`=`'x'`, `pixelBlocks['x_pixels']` and 
+For a raster parameter with `dataType='raster'` and `name='x'`, `pixelBlocks['x_pixels']` and 
 `pixelBlocks['x_mask']` are numpy.ndarrays of pixel and mask values for that input raster. 
-For a parameter of type rasters (`dataType`=`'rasters'`), these are tuples of ndarrays--one entry per raster.
+For a parameter of type rasters (`dataType='rasters'`), these are tuples of ndarrays--one entry per raster.
 
 The arrays are three-dimensional for multi-band rasters. 
 
@@ -327,50 +328,24 @@ must be available before execution can proceed.
 
 #### Arguments
 
-The productInfo keyword argument describes the current execution environment. It contains the following attributes:
+The `productInfo` keyword argument describes the current execution environment. It contains the following attributes:
 
->#####`productName` 
-
-String representing the name of the product {'Desktop', 'Server', 'Engine', ...}
-
->#####`version` 
-
-The version string associated with the product
-
->#####`path` 
-
-String conntaining the installation path of the product.
-
->#####`major` 
-
-An integer representing the major version number of the product
-
->#####`minor` 
-
-A floating-point number representing the minor version number of the product
-
->#####`build` 
-
-An integer represening the build number associated with the product.
-
->#####`spNumber` 
-
-An integer representing the service pack number, if applicable.
-
->#####`spBuild`
-
-An integer representing the service pack build, if applicable.
-
+* `productName`: `String` representing the name of the product {`Desktop`, `Server`, `Engine`, ...}.
+* `version`: `String` representing the version associated with the product.
+* `path`: `String` containing the installation path of the product.
+* `major`: `Integer` representing the major version number of the product.
+* `minor`: `Float` representing the minor version number of the product.
+* `build`: `Integer` representing the build number associated with the product.
+* `spNumber`: `Integer` representing the service pack number, if applicable.
+* `spBuild`: `Integer` representing the service pack build, if applicable.
 
 #### Returns
 A dictionary containing an attribute that indicates whether licensing checks specific to this 
-python raster function has passed--and, optional attributes that control additional licensing checks 
-enforced by the Python Adapter:
+python raster function has passed. The dictionary may contain additional attributes that 
+control additional licensing checks enforced by the Python Adapter:
 
->#####`okToRun`
->`Required` `Boolean`
-
-indicating whether it's OK to proceed with the use of this raster function object. 
+* `okToRun`: `Required` `Boolean` indicating whether it's OK to proceed with the use of this 
+raster function object. 
 This attribute must be present and, specifically, set to False for execution to halt. 
 Otherwise, it's assumed to be True (and, that it's OK to proceed). 
 
@@ -384,7 +359,7 @@ when okToRun is False.
 `Optional` `String`
 
 representing the product license-level expected from the parent application. 
-Allowed values include {`'Basic'`, `'Standard'`, `'Advanced'`}. 
+Allowed values include {`Basic`, `Standard`, `Advanced`}. 
 
 >#####`extension`
 >`Optional` `String` 
