@@ -5,7 +5,32 @@ Class name defaults to module name unless specified in the Python Adapter functi
 
 ___
 ### `.getParameterInfo()`
-This method returns information on each parameter to your function as a list of dictionaries. 
+This method returns information on each parameter to the raster function as a list of dictionaries. 
+Each dictionary contains attributes that describe a parameter. 
+
+This method must be defined.
+
+#### Arguments
+
+None
+
+#### Returns
+
+A list of dictionaries where each entry in the list corresponds to an input parameter--and describes the parameter.
+These are the recognized attributes of a parameter: 
+
+* `name`: `String` keyword that uniquely identifies this parameter.
+* `dataType` `String` representing the data type of the value held by this parameter. 
+Allowed values: {'numeric', 'string', 'raster', 'rasters', 'boolean'}
+* `value`: The default value associated with this parameter.
+* `required`: `Boolean` indicating whether this parameter is required or optional. Allowed values: {`True`, `False`}.
+* `displayName`: `String` representing a friendly name for this parameter. 
+Used in Python Adapter function's property page and other UI components
+* `domain`: `Tuple(Strings)` representing the set of allowed values for this parameter. 
+If specified, the property page shows a drop-down list pre-populated with these values. 
+This attribute is applicable only to parameters where `dataType='string'`.
+* `description`: `String` containing details on this parameter that's displayed as a tooltip in Python Adapter function's property page.
+
 
 ```Python
 def getParameterInfo(self):
@@ -29,29 +54,25 @@ def getParameterInfo(self):
         },
     ]
 ```
+
+
 ___
+
 ### `.getConfiguration()`
 This method can manage how the output raster is pre-constructed gets. This method, if defined, controls aspects of parent dataset based on all scalar (non-raster) user inputs. It's invoked after `.getParameterInfo()` but before `.updateRasterInfo()`. 
 
 It returns a dictionary describing the configuration. These are the recognized configuration attributes:
 
->#####`extractBands`
-`Optional` `Tuple(int)` Default: `None`
+* `extractBands`: `Optional` `Tuple(int)` Default: `None`: 
+Contains indexes of bands of the input raster that need to be extracted. 
+The first band has index 0. If unspecified, all bands of the input raster are available in `.updatePixels()`
 
-A tuple containing indexes of bands of the input raster that need to be extracted. The first band has index 0. 
-If unspecified, all bands of the input raster are available in `.updatePixels()`
-
-
->#####`compositeRasters`
->`Optional` `Boolean` Default: `False`
-
-A boolean indicating whether all input rasters are composited as a single multi-band raster.
-If set to True, a raster by the name 'compositeraster' is available in updateRasterInfo() and .updatePixels().
+* `compositeRasters`: `Optional` `Boolean` Default: `False`: 
+Indicates whether all input rasters are composited as a single multi-band raster.
+If set to `True`, a raster by the name `composite` is available in `.updateRasterInfo()` and `.updatePixels()`.
 
 
->#####`inheritProperties`
->`Optional` `Integer` Default: `0xFF`
-
+* `inheritProperties`: `Optional` `Integer` Default: `0xFF`: 
 Bitwise-OR'd integer that indicates the set of input raster properties that are inherited by the output raster. 
 If unspecified, all properties are inherited. These are the recognized values:
 
@@ -62,10 +83,7 @@ If unspecified, all properties are inherited. These are the recognized values:
 |`4`|Dimensions (spatial reference, extent, and cell-size)
 |`8`|Resampling type|
 
-
->#####`invalidateProperties`
->`Optional` `Integer` Default: `0`
-
+* `invalidateProperties`: `Optional` `Integer` Default: `0`:
 A flag constructed as a bitwise-OR'd integer indicating the set of properties of the parent dataset that needs to be invalidated. 
 If unspecified, no property gets invalidated. These are the recognized values:
 
@@ -76,18 +94,13 @@ If unspecified, no property gets invalidated. These are the recognized values:
 |`4`|Histogram stored by the function raster dataset
 |`8`|The key properties stored by the function raster dataset
 
-
->#####`padding`
->`Optional` `Integer` Default: `0`
-
+* `padding`: `Optional` `Integer` Default: `0`: 
 The number of extra pixels needed on each side of input pixel blocks.
 
-
->#####`inputMask`
->`Optional` `Boolean` Default: `False`
-
-Boolean indicating whether NoData mask arrays associated with all input rasters are needed by this function for proper construction of output pixels and mask.
-If set to True, the input masks are made available in the pixelBlocks keyword argument in .updatePixels(). For improved performance, input masks are not made available if attribute is unspecified.
+* `inputMask`: `Optional` `Boolean` Default: `False`:
+Indicates whether NoData mask arrays associated with all *input* rasters are needed by this function for proper construction of output pixels and mask.
+If set to `True`, the input masks are made available in the `pixelBlocks` keyword argument in `.updatePixels()`. 
+For improved performance, input masks are **not** made available if this attribute is unspecified.
 
 ___
 ### `.updateRasterInfo()`
