@@ -1,14 +1,14 @@
 ## Python Raster Function
 
-XXX. 
-Class name defaults to module name unless specified in the Python Adapter function's property page.
+This section describes methods that must be implemented by a Python class to be accepted by 
+the Python Adapter as a raster function. These methods allow ArcGIS and the end-user 
+to have a "conversation" with your raster function towards obtaining 
+updated properties, pixel values, mask, or metadata associated with processed raster.
 
 ___
 ### `.getParameterInfo()`
-This method returns information on each parameter to the raster function as a list of dictionaries. 
-Each dictionary contains attributes that describe a parameter. 
-
-This method must be defined.
+This method provides information on each parameter to the raster function. 
+*This method must be defined* for the class to be recognized as a valid raster function.
 
 #### Arguments
 
@@ -16,14 +16,14 @@ None
 
 #### Returns
 
-A list of dictionaries where each entry in the list corresponds to an input parameter--and describes the parameter.
+A list of dictionary objects where each dictionary contains attributes that describe a parameter.
 These are the recognized attributes of a parameter: 
 
 * `name`: `String` keyword that uniquely identifies this parameter.
 * `dataType` `String` representing the data type of the value held by this parameter. 
 Allowed values: {'numeric', 'string', 'raster', 'rasters', 'boolean'}
 * `value`: The default value associated with this parameter.
-* `required`: `Boolean` indicating whether this parameter is required or optional. Allowed values: {`True`, `False`}.
+* `required`: `Boolean` indicating whether this parameter is required or optional.
 * `displayName`: `String` representing a friendly name for this parameter. 
 Used in Python Adapter function's property page and other UI components
 * `domain`: `Tuple(Strings)` representing the set of allowed values for this parameter. 
@@ -59,9 +59,19 @@ def getParameterInfo(self):
 ___
 
 ### `.getConfiguration()`
-This method can manage how the output raster is pre-constructed gets. This method, if defined, controls aspects of parent dataset based on all scalar (non-raster) user inputs. It's invoked after `.getParameterInfo()` but before `.updateRasterInfo()`. 
+This method can manage how the output raster is constructed. 
+This method, if defined, controls aspects of parent dataset on which this raster function is applied.
+Decisions in this method may be based on the user-updated values of one or more scalar (non-raster) parameters. 
+This method is invoked after `.getParameterInfo()` but before `.updateRasterInfo()` by which time all 
+rasters will have been loaded. 
 
-It returns a dictionary describing the configuration. These are the recognized configuration attributes:
+#### Arguments
+
+None
+
+#### Returns
+
+A dictionary describing the configuration. These are the recognized attributes:
 
 * `extractBands`: `Optional` `Tuple(int)` Default: `None`: 
 Contains indexes of bands of the input raster that need to be extracted. 
@@ -70,7 +80,6 @@ The first band has index 0. If unspecified, all bands of the input raster are av
 * `compositeRasters`: `Optional` `Boolean` Default: `False`: 
 Indicates whether all input rasters are composited as a single multi-band raster.
 If set to `True`, a raster by the name `composite` is available in `.updateRasterInfo()` and `.updatePixels()`.
-
 
 * `inheritProperties`: `Optional` `Integer` Default: `0xFF`: 
 Bitwise-OR'd integer that indicates the set of input raster properties that are inherited by the output raster. 
@@ -99,8 +108,20 @@ The number of extra pixels needed on each side of input pixel blocks.
 
 * `inputMask`: `Optional` `Boolean` Default: `False`:
 Indicates whether NoData mask arrays associated with all *input* rasters are needed by this function for proper construction of output pixels and mask.
-If set to `True`, the input masks are made available in the `pixelBlocks` keyword argument in `.updatePixels()`. 
+Set this attribute to `True` only if you need the mask of the input raster(s) in the `.updatePixels()` method--perhaps to help you compute output mask. 
 For improved performance, input masks are **not** made available if this attribute is unspecified.
+
+```python
+def getConfiguration(self, **scalars):
+    return {
+      'extractBands': (0, 2),            # we only need the first (red) and third (blue) band.
+      'compositeRasters': False,
+      'inheritProperties': 2 | 4 | 8,    # inherit everything but the pixel type (1)
+      'invalidateProperties': 2 | 4 | 8, # invalidate these aspects because we are modifying pixel values and updating key properties.
+      'padding': 0,                      # No padding needed. Return input pixel block as is. 
+      'inputMask': False                 # Don't need mask in .updatePixels. 
+    }
+```
 
 ___
 ### `.updateRasterInfo()`
@@ -115,6 +136,8 @@ def updateRasterInfo(self, **kwargs):
     kwargs['output_info']['pixelType'] = 'f4'   # bit-depth of the outgoing HeatIndex raster based on user-specified parameters
     return kwargs
 ```
+
+#### Arguments
 
 The keyword argument `kwargs` contains all user-specified scalar values and information associated with each input rasters.
 Use `kwargs['x']` to obtain the user-specified value of the scalar whose `name` attribute is `x` in the `.getParameterInfo()`.
@@ -131,99 +154,57 @@ If <rasterName> represents a parameter of type rasters (dataType='rasters'), the
 
 These are the properties associated with a raster information:
 
->#####`bandCount` 
->`Integer`
-
+* `bandCount`: `Integer`:
 Representing the number of bands in the raster. 
 
->#####`pixelType` 
->`String`
+* `pixelType`: `String`:
+representation of pixel type of the raster. 
+These are the allowed values: {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} 
+as described [here](http://docs.scipy.org/doc/numpy/reference/arrays.interface.html)
 
-representation of pixel type of the raster. These are the allowed values: {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} cf: http://docs.scipy.org/doc/numpy/reference/arrays.interface.html
-
->#####`noData` 
->`ndarray(<bandCount> x <dtype>)`
-
+* `noData`: `ndarray(<bandCount> x <dtype>:
 An array of one value per raster band representing NoData.
 
-
->#####`cellSize` 
->`Tuple(2 x floats)`
-
+* `cellSize`: `Tuple(2 x floats):
 representing cell-size in the x- and y-direction.
 
-
->#####`nativeExtent` 
->`Tuple(4 x floats)`
-
+* `nativeExtent`: `Tuple(4 x floats):
 representing XMin, YMin, XMax, YMax values of the native image coordinates.
 
-
->#####`nativeSpatialReference` 
->`Int`
-
+* `nativeSpatialReference`: `Int`:
 representing the EPSG code of the native image coordinate system.
 
-
->#####`geodataXform` 
->`String`
-
+* `geodataXform`: `String`:
 representation of the associated XForm between native image and map coordinate systems.
 
-
->#####`extent` 
->`Tuple(4 x floats)`
-
+* `extent`: `Tuple(4 x floats):
 representing XMin, YMin, XMax, YMax values of the map coordinates.
 
-
->#####`spatialReference` 
->`Int`
-
+* `spatialReference`: `Int`:
 representing the EPSG code of the raster's map coordinate system.
 
-
->#####`colormap` 
->`Tuple(ndarray(int32), 3 x ndarray(uint8))`
-
+* `colormap`: `Tuple(ndarray(int32), 3 x ndarray(uint8):
 A tuple of four arrays where the first array contains 32-bit integers corresponding to pixel values in the indexed raster. The subsequent three arrays contain unsigned 8-bit integers corresponding to the Red, Green, and Blue components of the mapped color. The sizes of all arrays must match and correspond to the number of colors in the RGB image. 
 
-
->#####`rasterAttributeTable` 
->`Tuple(String, Tuple(Strings))`
-
+* `rasterAttributeTable`: `Tuple(String, Tuple(Strings):
 A tuple of a string representing the path of the attribute table, and another tuple representing field names. Use the information in this tuple with arcpy.da.TableToNumPyArray() to access the values.
 
-
->#####`levelOfDetails` 
->`Int`
-
+* `levelOfDetails`: `Int`:
 The number of level of details in the input raster.
 
-
->#####`origin` 
->`Tuple(Floats)`
-
+* `origin`: `Tuple(Floats):
 Tuple of x- and y-coordinate of the origin. 
 
+* `resampling`: `Boolean`:
+TODO
 
->#####`resampling` 
->`Boolean`
+* `bandSelection`: `Boolean`:
+TODO
 
-
->#####`bandSelection` 
->`Boolean`
-
-
->#####`histogram` 
->`Tuple(numpy.ndarrays)`
-
+* `histogram`: `Tuple(numpy.ndarrays):
 Tuple where each entry is an array of histogram values of a band.
 
-
->#####`statistics` 
->`Tuple(dicts)`
-
+* `statistics`: `Tuple(dicts):
 Tuple of statistics values. Each entry in the tuple is a dictionary containing the following attributes of band statistics:
 
 |Attribute|Data Type|Description|
@@ -260,24 +241,26 @@ A python raster function that doesn't actively modify output pixel values doesn'
 representing the coordinates of the top-left corner of the pixel request.
  
 >#####`shape`
-`Tuple(ints)` 
+>`Tuple(ints)` 
   
-representing the shape of ndarray that defines the output pixel block. 
+Represents the shape of ndarray that defines the output pixel block. 
 For a single-band pixel block, the tuple contains two ints (rows, columns). 
 For multi-band output raster, the tuple defines a three-dimensional array (bands, rows, columns).
 The shape associated with the outgoing pixel block and mask must match this argument's value.
 
 >#####`props`
+>`dictionary` 
 
-A dictionary containing properties that define the output raster from which 
-a pixel block--of dimension and location is defined by the 'shape' and 'tlc' arguments--is being requested.
+This argument contains properties that define the output raster from which 
+a pixel block--of dimension and location is defined by the `shape` and `tlc` arguments--is being requested.
 
 These are the available attributes in this dictionary:
 
 * `extent`: `Tuple(4 x floats)` representing XMin, YMin, XMax, YMax values of the output raster's map coordinates.
 
 * `pixelType`: `String` representation of pixel type of the raster. 
-These are the allowed values: {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} as described [here](http://docs.scipy.org/doc/numpy/reference/arrays.interface.html)
+These are the allowed values: {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} 
+as described [here](http://docs.scipy.org/doc/numpy/reference/arrays.interface.html)
 
 * `spatialReference`: `Int` representing the EPSG code of the output raster's map coordinate system.
 
@@ -290,18 +273,19 @@ These are the allowed values: {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `
 * `noData`: `Tuple(numeric)` TODO 
 
 >#####`pixelBlocks`
+`dictionary` 
 
 Keyword argument containing pixels and mask associated with each input raster.
-
                             
 For a raster parameter with `dataType='raster'` and `name='x'`, `pixelBlocks['x_pixels']` and 
 `pixelBlocks['x_mask']` are numpy.ndarrays of pixel and mask values for that input raster. 
-For a parameter of type rasters (`dataType='rasters'`), these are tuples of ndarrays--one entry per raster.
+For a parameter of type rasters where `dataType='rasters'`, these are tuples of ndarrays--one entry per raster.
 
 The arrays are three-dimensional for multi-band rasters. 
 
 #### Note
-* The pixelBlocks dictionary does not contain any scalars parameters.
+* The `pixelBlocks` dictionary does *not* contain any *scalars* parameters. 
+Those are only available in `.getConfiguration()` or `.updateRasterInfo()`.
 
 #### Returns
 A dictionary with a numpy array containing pixel values in the `output_pixels` key and, optionally, an array representing the mask in the `output_mask` key. 
@@ -315,16 +299,14 @@ this method (if present) allows the python raster function to invalidate or over
 
 #### Arguments
 
->#####`names`
+* `names`: `Tuple(Strings)` containing names of the properties being requested. 
+An empty tuple indicates that all properties are being requested. 
 
-A tuple containing names of the properties being requested. An empty tuple indicates that all properties are being requested. 
+* `bandIndex`: `Integer` representing the raster band for which key metadata is being requested.  
+Values are zero-based. 
+And `bandIndex == -1` indicates that the request is for dataset-level key properties.
 
->#####`bandIndex`
-
-A zero-based integer representing the raster band for which key metadata is being requested.  bandIndex == -1 indicates that the request is for dataset-level key properties.
-
->#####`keyMetadata`
-
+* `keyMetadata`: `dictionary`: 
 Keyword argument containing all currently known metadata (or a subset as defined by the names tuple). 
 
 ####Returns
@@ -362,22 +344,15 @@ raster function object.
 This attribute must be present and, specifically, set to False for execution to halt. 
 Otherwise, it's assumed to be True (and, that it's OK to proceed). 
 
->#####`message`
->`Optional` `String` 
+* `message`: `Optional` `String` representing the message to be displayed to the user or logged 
+when `okToRun` is `False`.
 
-Representing the message to be displayed to the user or logged 
-when okToRun is False.
-
->#####`productLevel`
-`Optional` `String`
-
-representing the product license-level expected from the parent application. 
+* `productLevel`: `Optional` `String` representing the product license-level expected from the parent application. 
 Allowed values include {`Basic`, `Standard`, `Advanced`}. 
 
->#####`extension`
->`Optional` `String` 
-
-representing the name of the extension that must be available before the Python Adapter is allowed to use this raster function. The set of recognized extension names are enumerated [here](http://resources.arcgis.com/en/help/main/10.2/index.html#//002z0000000z000000). 
+* `extension`: `Optional` `String` representing the name of the extension that must be available before 
+the Python Adapter is allowed to use this raster function. 
+The set of recognized extension names are enumerated [here](http://resources.arcgis.com/en/help/main/10.2/index.html#//002z0000000z000000). 
 
 ```python
 def isLicensed(self, **productInfo): 
