@@ -1,4 +1,4 @@
-## Python Raster Function
+# Python Raster Function
 
 This section describes methods that must be implemented by a class to be accepted by 
 the *Python Adapter* as a raster function. These methods enables ArcGIS and the end-user 
@@ -6,7 +6,7 @@ to have a "conversation" with your raster function towards obtaining updated
 properties, pixel values, mask, and key metadata associated with the processed raster.
 
 ___
-### `.getParameterInfo()`
+# `.getParameterInfo()`
 This method provides information on each parameter to the raster function. 
 *This method must be defined* for the class to be recognized as a valid raster function.
 
@@ -59,7 +59,7 @@ def getParameterInfo(self):
 
 ___
 
-### `.getConfiguration()`
+# `.getConfiguration()`
 This method can manage how the output raster is constructed. 
 This method, if defined, controls aspects of parent dataset on which this raster function is applied.
 Decisions in this method may be based on the user-updated values of one or more scalar (non-raster) parameters. 
@@ -125,7 +125,7 @@ def getConfiguration(self, **scalars):
 ```
 
 ___
-### `.updateRasterInfo()`
+# `.updateRasterInfo()`
 This method, if defined, updates information that defines the output raster. It's invoked after `.getConfiguration()` 
 and each time the *dataset* containing the *python raster function* is initialized. 
 
@@ -232,7 +232,7 @@ This method can update the values of the dictionary in `kwargs['output_info']` d
 
 
 ___
-### `.updatePixels()`
+# `.updatePixels()`
 
 This method can provide output pixels based on pixel blocks associated with all input rasters. 
 A python raster function that doesn't actively modify output pixel values doesn't need to define this method. 
@@ -297,7 +297,7 @@ optionally, an array representing the mask in the `output_mask` key.
 The shape of both arrays must match the `shape` argument. 
 
 ___
-### `.updateKeyMetadata()`
+# `.updateKeyMetadata()`
 
 This method can update dataset-level or band-level key metadata. When a request for a dataset's key metadata is made, 
 this method (if present) allows the python raster function to invalidate or overwrite specific requests. 
@@ -318,7 +318,7 @@ Keyword argument containing all currently known metadata (or a subset as defined
 The updated keyMetadata dictionary.
 
 ___
-### `.isLicensed()`
+# `.isLicensed()`
 
 This method, if defined, indicates whether this python raster function is licensed to execute. 
 This method is invoked soon after the function object is constructed. It enables the python
