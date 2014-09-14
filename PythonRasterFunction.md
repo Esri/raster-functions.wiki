@@ -5,6 +5,16 @@ the *Python Adapter* as a raster function. These methods enables ArcGIS and the 
 to have a "conversation" with your raster function towards obtaining updated 
 properties, pixel values, mask, and key metadata associated with the processed raster.
 
+```Python
+self.name = ""
+self.description = ""
+
+def getParameterInfo(self)
+def getConfiguration(self, **scalars)
+def updateRasterInfo(self, **kwargs)
+def updatePixels(self, tlc, shape, props, **pixelBlocks)
+def updateKeyMetadata(self, names, bandIndex, **keyMetadata)
+```
 ___
 # `.getParameterInfo()`
 This method provides information on each parameter to the raster function. 
@@ -372,4 +382,3 @@ def isLicensed(self, **productInfo):
         'extension': 'Image'
     }
 ```
-
