@@ -7,7 +7,17 @@ Key metadata is the set of well-defined properties of an object.
 >#####`DataType`
 `String`
 
-{`Generic`, `Elevation`, `Processed`, Thematic`, `Scientific`, `Vector-U`, `Vector-V`, `Vector-UV`, `Vector-Magnitude`, `Vector-Direction`, `Vector-MagDir`}
+* `Generic`
+* `Elevation`
+* `Processed`
+* Thematic`
+* `Scientific`
+* `Vector-U`
+* `Vector-V`
+* `Vector-UV`
+* `Vector-Magnitude`
+* `Vector-Direction`
+* `Vector-MagDir`
 
 >#####`Footprint`
 `String`
@@ -15,12 +25,12 @@ Key metadata is the set of well-defined properties of an object.
 TODO
 
 >#####`AcquisitionDate`
-`String`
+`DATE`
 
 TODO
 
 >#####`CloudCover`
-`String`
+`Float`
 
 TODO
 
@@ -35,27 +45,27 @@ TODO
 TODO
 
 >#####`SunAzimuth`
-`String`
+`Float`
 
 TODO
 
 >#####`SunElevation`
-`String`
+`Float`
 
 TODO
 
 >#####`SensorAzimuth`
-`String`
+`Float`
 
 TODO
 
 >#####`SensorElevation`
-`String`
+`Float`
 
 TODO
 
 >#####`OffNadir`
-`String`
+`Float`
 
 TODO
 
@@ -74,63 +84,43 @@ TODO
 
 TODO
 
->#####`StdZ`
-`String`
+>#####`StdZ`, `StdZ_Max`
+`Float`
 
 TODO
 
->#####`StdTime`
-`String`
+>#####`StdTime`, `StdTime_Max`
+`DATE`
 
 TODO
 
->#####`StdPressure`
-`String`
+>#####`StdPressure`, `StdPressure_Max`
+`Float`
 
 TODO
 
->#####`StdTemperature`
-`String`
-
-TODO
-
->#####`StdZ_Max`
-`String`
-
-TODO
-
->#####`StdTime_Max`
-`String`
-
-TODO
-
->#####`StdPressure_Max`
-`String`
-
-TODO
-
->#####`StdTemperature_Max`
-`String`
+>#####`StdTemperature`, `StdTemperature_Max`
+`Float`
 
 TODO
 
 >#####`Segmented`
-`String`
+`Boolean`
 
 TODO
 
 >#####`PerspectiveX`
-`String`
+`Float`
 
 TODO
 
 >#####`PerspectiveY`
-`String`
+`Float`
 
 TODO
 
 >#####`PerspectiveZ`
-`String`
+`Float`
 
 TODO
 
@@ -141,55 +131,50 @@ TODO
 
 ## Raster Bands
 
->#####`WavelengthMin`
-`String`
-
-TODO
-
->#####`WavelengthMax`
-`String`
-
-TODO
-
 >#####`BandName`
 `String`
 
 TODO
 
->#####`SolarIrradiance`
+>#####`WavelengthMin`, `WavelengthMax`
 `String`
+
+TODO
+
+>#####`SolarIrradiance`
+`Float`
 
 TODO
 
 >#####`RadianceGain`
-`String`
+`Float`
 
 TODO
 
 >#####`RadianceBias`
-`String`
+`Float`
 
 TODO
 
 >#####`SourceBandIndex`
-`String`
+`Integer`
 
 TODO
 
 >#####`ReflectanceGain`
-`String`
+`Float`
 
 TODO
 
 >#####`ReflectanceBias`
-`String`
+`Float`
 
 TODO
 
 >#####`ThermalConstant_K1`
-`String`
+`Float`
 
 TODO
 
 >#####`ThermalConstant_K2`
-`String`
+`Float`
