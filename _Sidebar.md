@@ -1,7 +1,7 @@
 * [[Home]] 
   * [[Getting Started]]
   * [[Using Raster Functions]]
-  * [[Using Functions Templates]]
+  * [[Using Function Templates]]
 
 * [[Anatomy of a Python Raster Function|PythonRasterFunction#python-raster-function]]
   * [[getParameterInfo|PythonRasterFunction#getparameterinfo]]
