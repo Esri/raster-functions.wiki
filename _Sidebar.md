@@ -13,9 +13,9 @@
 * **[[Creating Function Templates]]**
 
 * **[[Writing Effective Raster Functions]]**
-  * [[Performance]]
-  * [[Key Metadata]]
-  * [[Using Cython]]
+  * [[Performance|Performance]]
+  * [[Key Metadata|KeyMetadata]]
+  * [[Using Cython|Cython]]
   
 * **[[Sharing Raster Functions and Templates]]**
 
