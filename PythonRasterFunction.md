@@ -1,4 +1,4 @@
-# Python Raster Function
+# Anatomy of a Python Raster Function
 
 This section describes methods that must be implemented by a class to be accepted by 
 the *Python Adapter* as a raster function. These methods enables ArcGIS and the end-user 
