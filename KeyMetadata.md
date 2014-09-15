@@ -10,7 +10,7 @@ Key metadata is the set of well-defined properties of an object.
 * `Generic`
 * `Elevation`
 * `Processed`
-* Thematic`
+* `Thematic`
 * `Scientific`
 * `Vector-U`
 * `Vector-V`
