@@ -30,7 +30,7 @@ A list of dictionary objects where each dictionary contains attributes that desc
 These are the recognized attributes of a parameter: 
 
 * `name`: `String` keyword that uniquely identifies this parameter.
-* `dataType` `String` representing the data type of the value held by this parameter. 
+* `dataType`: `String` representing the data type of the value held by this parameter. 
 Allowed values: {'numeric', 'string', 'raster', 'rasters', 'boolean'}
 * `value`: The default value associated with this parameter.
 * `required`: `Boolean` indicating whether this parameter is required or optional.
