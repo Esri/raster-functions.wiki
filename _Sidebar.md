@@ -1,6 +1,4 @@
-* **[[Getting Started]]**
-  * [[Using Raster Functions]]
-  * [[Using Function Templates]]
+* **[[Getting Started|Home]]**
 
 * **[[Anatomy of a Python Raster Function|PythonRasterFunction#python-raster-function]]**
   * [[getParameterInfo|PythonRasterFunction#getparameterinfo]]
@@ -10,14 +8,17 @@
   * [[updateKeyMetadata|PythonRasterFunction#updatekeymetadata]]
   * [[isLicensed|PythonRasterFunction#islicensed]]
 
-* **[[Creating Function Templates]]**
+* **[[Raster Function Templates|RasterFunctionTemplates]]**
+  * [[Creating Function Templates|RasterFunctionTemplates#creatingfuntiontemplates]]
+  * [[Using Function TemplatesRasterFunctionTemplates#usingfuntiontemplates]]
 
-* **[[Writing Effective Raster Functions]]**
+* **[[Sharing Raster Functions and Templates|Sharing]]**
+
+* **[[Writing Effective Raster Functions|EffectiveFunctions]]**
   * [[Performance|Performance]]
+  * [[Aggregation and Grouping|Aggregation]]
   * [[Key Metadata|KeyMetadata]]
   * [[Using Cython|Cython]]
-  
-* **[[Sharing Raster Functions and Templates]]**
 
 * **[[Examples]]**
   * [[Heat Index]]
