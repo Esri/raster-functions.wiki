@@ -10,7 +10,7 @@
 
 * **[[Raster Function Templates|RasterFunctionTemplates]]**
   * [[Creating Function Templates|RasterFunctionTemplates#creatingfuntiontemplates]]
-  * [[Using Function TemplatesRasterFunctionTemplates#usingfuntiontemplates]]
+  * [[Using Function Templates|RasterFunctionTemplates#usingfuntiontemplates]]
 
 * **[[Sharing Raster Functions and Templates|Sharing]]**
 
