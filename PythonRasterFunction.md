@@ -31,7 +31,7 @@ These are the recognized attributes of a parameter:
 
 * `name`: `String` keyword that uniquely identifies this parameter.
 * `dataType`: `String` representing the data type of the value held by this parameter. 
-Allowed values: {'numeric', 'string', 'raster', 'rasters', 'boolean'}
+Allowed values: {`numeric`, `string`, `raster`, `rasters`, `boolean`}
 * `value`: The default value associated with this parameter.
 * `required`: `Boolean` indicating whether this parameter is required or optional.
 * `displayName`: `String` representing a friendly name for this parameter. 
@@ -153,20 +153,20 @@ def updateRasterInfo(self, **kwargs):
 The keyword argument `kwargs` contains all user-specified scalar values and information associated with each input rasters.
 Use `kwargs['x']` to obtain the user-specified value of the scalar whose `name` attribute is `x` in the `.getParameterInfo()`.
         
-If `x` represents a raster, `kwargs['x_info']` will be a dictionary representing the the information associated with the raster. 
-Access aspects of a particular raster's information like this: `kwargs['<rasterName>_info']['<propertyName>']`
-where <rasterName> corresponds to a raster parameter where 'rasterName' is the value of the 'name' attribute of the parameter.
+If `x` represents a raster, `kwargs['x_info']` will be a dictionary containing information associated with the raster. 
+You can access aspects of a particular raster's information like this: `kwargs['<rasterName>_info']['<propertyName>']`
+where <rasterName> is the value of the `name` attribute of the raster parameter 
 and <propertyName> is an aspect of the raster information.
 
-If <rasterName> represents a parameter of type rasters (dataType='rasters'), then 
+If <rasterName> represents a parameter of type rasters, `dataType='rasters'`, then 
 `kwargs['<rasterName>_info']` is a tuple of raster-info dictionaries.
 
-`kwargs['output_info']` is always available and populated with values inherited from the first raster parameter and based on the attributes returned by `.getConfiguration()`.
+`kwargs['output_info']` is always available and populated with values inherited from the first raster and based on the attributes returned by `.getConfiguration()`.
 
 These are the properties associated with a raster information:
 
 * `bandCount`: `Integer`:
-Representing the number of bands in the raster. 
+The number of bands in the raster. 
 
 * `pixelType`: `String`:
 representation of pixel type of the raster. 
@@ -208,12 +208,6 @@ The number of level of details in the input raster.
 
 * `origin`: `Tuple(Floats)`:
 Tuple of x- and y-coordinate of the origin. 
-
-* `resampling`: `Boolean`:
-TODO
-
-* `bandSelection`: `Boolean`:
-TODO
 
 * `histogram`: `Tuple(<bandCount> x numpy.ndarray)`:
 Tuple where each entry is an array of histogram values of a band.
@@ -284,7 +278,7 @@ as described [here](http://docs.scipy.org/doc/numpy/reference/arrays.interface.h
 
 * `height`: `Integer` representing number of rows of pixels in the output raster.
 
-* `noData`: `Tuple(Numeric)` TODO 
+* `noData`: `Tuple(Numeric)` representing invalid or excluded value per band. 
 
 >#####`pixelBlocks`
 `dictionary` 
