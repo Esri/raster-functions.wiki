@@ -20,6 +20,6 @@ The class name parameter will contain the name of the class being used from the 
 
 The parameters window contains the parameters that are defined by the Python script. The values of the parameters can be set by the end user. There are 5 possible data types that can be used as parameters; numeric, string, raster, rasters and boolean.  Domains can be created for parameters in order to limit the list of input values that a user can chose from.  In this case when clicking on the value a drop down menu will appear. For more information on the method that controls input parameters go to the [.getParameterInfo()](https://github.com/ArcGIS/raster-functions/wiki/PythonRasterFunction#getparameterinfo) section of the help document. 
 
-If the parameter type is set to 'rasters' a user can click on the value section and a second ![window](C:\raster_function_wiki\images\multiplerasui.png) will open.       
+If the parameter type is set to 'rasters' a user can click on the value section and a second ![window](C:\raster_function_wiki\images\multiplerasui.png) will open![window](C:\raster_function_wiki\images\multiplerasui.png)
 
       
