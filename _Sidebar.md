@@ -19,6 +19,7 @@
   * [[Aggregation and Grouping|Aggregation]]
   * [[Key Metadata|KeyMetadata]]
   * [[Using Cython|Cython]]
+  * [[Debugging|Debugging]]
 
 * **[[Examples]]**
   * [[Heat Index]]
