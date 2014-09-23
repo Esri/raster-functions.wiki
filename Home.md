@@ -12,7 +12,7 @@ With ArcGIS it is also possible to create custom functions.  This can be done us
 
 # Using the Python Raster Function
 
-The Python raster function can be inserted into a function chain by right clicking on an existing function or raster in the function dialog. Unlike the out of the box functions, it is located in the first dialog after right clicking on an existing function. The Python Raster function dialog has three components; the input Python module, the class name and the input parameters.
+The Python raster function can be inserted into a function chain by right clicking on an existing function or raster in the function dialog. Unlike the out of the box functions, it is located in the first dialog after right clicking on an existing function. The ![Python Raster Function Dialog](https://www.sciencenews.org/sites/default/files/main/articles/ls_shutterstock_105146921_free.jpg) has three components; the input Python module, the class name and the input parameters.
 
 The input Python module parameter will accept a Python script (.py) or a Cython file (.pyd). These files must adhere to the structure of the Python raster function.  After pointing to a Python file the rest of the dialog will be populated.
 
