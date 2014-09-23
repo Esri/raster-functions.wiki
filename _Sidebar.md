@@ -1,4 +1,5 @@
-* **[[Getting Started|Home]]**
+* **[[Getting Started|Getting Started]]**
+  * [[getParameterInfo|PythonRasterFunction#getparameterinfo]]
 
 * **[[Anatomy of a Python Raster Function|PythonRasterFunction#python-raster-function]]**
   * [[getParameterInfo|PythonRasterFunction#getparameterinfo]]
