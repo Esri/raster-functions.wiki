@@ -20,5 +20,20 @@ The class name parameter will contain the name of the class being used from the 
 
 The parameters window contains the parameters that are defined by the Python script. The values of the parameters can be set by the end user. There are 5 possible data types that can be used as parameters; numeric, string, raster, rasters and boolean.  Domains can be created for parameters in order to limit the list of input values that a user can chose from.  In this case when clicking on the value a drop down menu will appear. For more information on the method that controls input parameters go to the [.getParameterInfo()](https://github.com/ArcGIS/raster-functions/wiki/PythonRasterFunction#getparameterinfo) section of the help document. 
 
-If the parameter type is set to 'rasters' a user can click on the value section and a second window will open
-      
+If the parameter type is set to 'rasters' a user can click on the value section of the parameter and a second window will open.  This window allows you to add rasters from multiple sources. The following options are 
+available when adding rasters from this dialog.
+
+
+* `Add raster from disk`: Add a raster that is on disk. You can add raster datasets, mosaic datasets, and raster products.
+* `Add function chain`: Add a function chain as an input.
+* `Add scalar`: Add a scalar value. Scalar values must be numeric.
+* `Add reference to selected input`: Add a referenced copy of the selected raster or the selected function chain input. A change in the referenced raster or the function chain will be reflected in this referenced copy. This can be useful when creating many Local functions that may use the same referenced input.
+* `Add copy of selected input`: Add a static copy of the selected function chain input. A change in the copied function chain will not reflect this static copy. This can be useful when creating many similar Local functions where there is a slight change in the function chains.
+
+
+ 
+ 
+
+ 
+
+ 
