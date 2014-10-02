@@ -2,7 +2,7 @@
 
 Raster functions are operations that process imagery and raster datasets by applying the processing directly to the pixels. Imagine you have imagery of the entire world and you want to calculate the Normalized Difference Vegetation Index (NDVI), which uses the following equation:
 
-                         (Near Infrared – Red) / (Near Infrared + Red)
+                   (Near Infrared – Red) / (Near Infrared + Red)
 
 The traditional approach is to take the red and near infrared bands, perform this calculation, and write that into a new raster that shows NDVI. Remember, this is global imagery. If you’re only interested in a specific location, why create a raster for the entire globe? 
 What a raster function does is apply that calculation to the pixel on the original data as it is drawn so it is only processing the pixels that are visible on your screen. As you zoom and pan around, the calculations are performed on the fly and no intermediate datasets are created. Why stop at NDVI? You can use functions to create many different information layers which all use the same underlying dataset. 
