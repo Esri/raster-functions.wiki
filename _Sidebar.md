@@ -1,7 +1,7 @@
 * **[[Getting Started|Home]]**
   * [[Image Processing and Analysis|Home#arcgis-raster-functions]]
   * [[Introduction to the python Raster Function|Home#the-python-raster-function]]
-  * [[Using the Python Raster Function|Home#using-the-python-raster-function]]
+  * [[Use Custom Functions|Home#using-the-python-raster-function]]
 
 * **[[Anatomy of a Python Raster Function|PythonRasterFunction#python-raster-function]]**
   * [[getParameterInfo|PythonRasterFunction#getparameterinfo]]
