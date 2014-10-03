@@ -48,6 +48,8 @@ There are 5 possible data types that can be used as parameters; numeric, string,
 
 ![Python Raster Function: Multiple Rasters](https://github.com/ArcGIS/raster-functions/wiki/images/PythonFunction_MultipleRasters_1.png "Python Raster Function: Multiple Rasters") 
 
+If the parameter type is set to _rasters_ a user can click on the value section of the parameter and a second window will open. This window allows you to add rasters from multiple sources. The following options are available when adding rasters from this dialog.
+
 * `Add raster from disk`: Add a raster that is on disk. You can add raster datasets, mosaic datasets, and raster products.
 * `Add function chain`: Add a function chain as an input.
 * `Add scalar`: Add a scalar value. Scalar values must be numeric.
