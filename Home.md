@@ -10,7 +10,13 @@ What a raster function does is apply that calculation to the pixel on the origin
 
 ArcGIS comes with over over [100 out of the box functions](http://resources.arcgis.com/en/help/main/10.2/index.html#//009t00000044000000) that can be used for radiometric and geometric correction, data management, visualization, and analysis. Functions can be applied individually or combined to create function chains. There are several methods for applying functions depending on the structure of the dataset. 
 
-ArcGIS comes with several out of the box functions that can be used to apply radiometric and geometric processes to rasters. The list of functions available in ArcGIS can be found [here] (http://resources.arcgis.com/en/help/main/10.2/index.html#//009t00000044000000). These functions can be applied individually or combined to create more complex function chains.
+There are several methods for applying functions depending on the structure of the dataset. 
+
+|Type of dataset | Application method|
+|---|---|
+| Raster dataset or raster product | [Use the f(x) button in the Image Analysis Window. ](http://resources.arcgis.com/en/help/main/10.2/index.html#/Editing_functions_on_a_raster_dataset/009t000001zs000000/)|
+|Mosaic dataset | [Use the property windows.](http://resources.arcgis.com/en/help/main/10.2/index.html#//009t00000045000000)|
+|Image Service | [Directly publish functions with the image service or allow the end user to apply them.](http://resources.arcgis.com/en/help/main/10.1/index.html#//0154000003w6000000) |
 
 # The Python Raster Function
 
