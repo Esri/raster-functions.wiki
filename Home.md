@@ -28,15 +28,18 @@ _Python raster functions will not work with ArcPy. You cannot add them to a geop
 
 Python raster functions are inserted into function chains just like any other function. It accepts one of two inputs; a .py file or a .pyd (complied Cython) file. The parameters for the function are controlled within the Python script, therefore end users can simply point to a script and the function dialog will be populated.
 
-# Using the Python Raster Function
+# Use Custom Functions
 
-The Python raster function can be inserted into a function chain by right clicking on an existing function or raster in the function dialog. Unlike the out of the box functions, it is located in the first dialog after right clicking on an existing function. The Python Raster Function dialog has three components; the input Python module, the class name and the input parameters.
+Insert custom functions into a function chain by right clicking on an existing function or raster in the function dialog. The Python Raster Function dialog has three components; the input Python module, the class name and the input parameters. 
 
 ![Python Raster Function: Property Page](https://github.com/ArcGIS/raster-functions/wiki/images/PythonFunction_Properties_1.png "Python Raster Function: Property Page") 
 
-The input Python module parameter will accept a Python script (.py) or a Cython file (.pyd). These files must adhere to the structure of the Python raster function.  After pointing to a Python file the rest of the dialog will be populated.
+The input Python module parameter will accept a Python script (.py) or a Cython file (.pyd). After pointing to a Python file the rest of the dialog will be populated.
 
-The class name parameter will contain the name of the class being used from the python script. In most cases a  Python script will contain one class.  It is possible to have multiple classes in one Python script. At this point the end user can type in which class they would like to use.  By default the first class in the script will be used.
+**Choose a Class**
+
+The class name parameter will contain the name of the class being used from the python script. In most cases a Python script will contain one class although it is possible to have multiple classes in one Python script. For example, within one script you could compute a number of different vegetation indices, such as NDVI, EVI, SAVI, TSAVI, etc. Each index would be its own class. To select a class, type in the Class Name. By default the first class in the script will be used.
+
 
 The parameters window contains the parameters that are defined by the Python script. The values of the parameters can be set by the end user. There are 5 possible data types that can be used as parameters; numeric, string, raster, rasters and boolean.  Domains can be created for parameters in order to limit the list of input values that a user can chose from.  In this case when clicking on the value a drop down menu will appear. For more information on the method that controls input parameters go to the [.getParameterInfo()](https://github.com/ArcGIS/raster-functions/wiki/PythonRasterFunction#getparameterinfo) section of the help document. 
 
