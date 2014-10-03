@@ -24,7 +24,7 @@ One of the main reasons this repository was created was to have a community wher
 There are advantages to using custom functions. Obviously, if the function you need doesn’t come with ArcGIS, you can create a custom function using Python. We hope to grow the image processing and analytical capability of ArcGIS through this repository by enabling the user community to contribute.
 Beyond increasing functionality there are other practical needs for using custom functions. For example, if you need to point to specific rasters within a mosaic dataset or call different variables as part of your analysis, that is going to be straight forward using Python. Aggregating rasters is as well. Creating parameters for end users to manipulate is also easier with Python than asking them to break open a function chain (*.rft.xml). Finally, if you have a function chain that relies on many different functions, you can use Python to create an elegant workflow.
 
-          _Python raster functions will not work with ArcPy. You cannot add them to a geoprocessing model because                                       functions process on the fly and models do not. Custom functions must use the structure laid out in the_ 
+         __Python raster functions will not work with ArcPy. You cannot add them to a geoprocessing model because                                       functions process on the fly and models do not. Custom functions must use the structure laid out in the_[Anatomy of a Python Raster Function.](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#python-raster-function)__
 
 # Using the Python Raster Function
 
