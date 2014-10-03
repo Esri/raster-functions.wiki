@@ -18,7 +18,7 @@ There are several methods for applying functions depending on the structure of t
 |Mosaic dataset | [Use the property windows.](http://resources.arcgis.com/en/help/main/10.2/index.html#//009t00000045000000)|
 |Image Service | [Directly publish functions with the image service or allow the end user to apply them.](http://resources.arcgis.com/en/help/main/10.1/index.html#//0154000003w6000000) |
 
-# The Python Raster Function
+# Introduction to the python Raster Function
 
 With ArcGIS it is also possible to create custom functions.  This can be done using the Python Raster function. The Python Raster Function allows users to write image processing algorithms in Python and apply them to mosaic datasets and raster datasets. The Python adapter function can be inserted into a function chain just like any other function. It accepts one of two inputs; a .py file or a .pyd (complied Cython) file. The parameters for the function are controlled within the Python script, therefore end users can simply point to a script and the function dialog will be populated.
 
