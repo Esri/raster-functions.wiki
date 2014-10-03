@@ -40,11 +40,11 @@ The input Python module parameter will accept a Python script (.py) or a Cython 
 
 The class name parameter will contain the name of the class being used from the python script. In most cases a Python script will contain one class although it is possible to have multiple classes in one Python script. For example, within one script you could compute a number of different vegetation indices, such as NDVI, EVI, SAVI, TSAVI, etc. Each index would be its own class. To select a class, type in the Class Name. By default the first class in the script will be used.
 
+**Set Parameters**
 
-The parameters window contains the parameters that are defined by the Python script. The values of the parameters can be set by the end user. There are 5 possible data types that can be used as parameters; numeric, string, raster, rasters and boolean.  Domains can be created for parameters in order to limit the list of input values that a user can chose from.  In this case when clicking on the value a drop down menu will appear. For more information on the method that controls input parameters go to the [.getParameterInfo()](https://github.com/ArcGIS/raster-functions/wiki/PythonRasterFunction#getparameterinfo) section of the help document. 
+The parameters are defined in the Python script and you can change the values of each parameter here. For example, a function may have default values that are associated with a specific sensor, such as Landsat 8. If you wanted to apply these functions to Landsat 7, you would have to change the red and near infrared bands because Landsat 8 has a blue band that wasn’t available on earlier sensors.
+There are 5 possible data types that can be used as parameters; numeric, string, raster, rasters and boolean. Domains can be created for parameters in order to limit the list of input values that a user can chose from. In this case when clicking on the value a drop down menu will appear. For more information on the method that controls input parameters go to the .getParameterInfo() section of the help document.
 
-If the parameter type is set to `rasters` a user can click on the value section of the parameter and a second window will open.  This window allows you to add rasters from multiple sources. The following options are 
-available when adding rasters from this dialog.
 
 ![Python Raster Function: Multiple Rasters](https://github.com/ArcGIS/raster-functions/wiki/images/PythonFunction_MultipleRasters_1.png "Python Raster Function: Multiple Rasters") 
 
