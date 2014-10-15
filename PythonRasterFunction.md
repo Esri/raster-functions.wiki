@@ -154,12 +154,12 @@ A dictionary describing the configuration. These are the recognized attributes:
     A flag constructed as a bitwise-OR'd integer indicating the set of properties of the parent dataset that needs to be invalidated. 
     If unspecified, no property gets invalidated. These are the recognized values:
 
-|Value|Description|
-|:---|:---|
-|`1`|XForm stored by the function raster dataset
-|`2`|Statistics stored by the function raster dataset
-|`4`|Histogram stored by the function raster dataset
-|`8`|The key properties stored by the function raster dataset
+    |Value|Description|
+    |:---|:---|
+    |`1`|XForm stored by the function raster dataset
+    |`2`|Statistics stored by the function raster dataset
+    |`4`|Histogram stored by the function raster dataset
+    |`8`|The key properties stored by the function raster dataset
 
 * ###### padding
 
@@ -218,64 +218,109 @@ If <rasterName> represents a parameter of type rasters, `dataType='rasters'`, th
 
 These are the properties associated with a raster information:
 
-* `bandCount`: `Integer`:
-The number of bands in the raster. 
+* ###### bandCount
 
-* `pixelType`: `String`:
-representation of pixel type of the raster. 
-These are the allowed values: {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} 
-as described [here](http://docs.scipy.org/doc/numpy/reference/arrays.interface.html)
+    > `Integer`
 
-* `noData`: `ndarray(<bandCount> x <dtype>)`:
-An array of one value per raster band representing NoData.
+    The number of bands in the raster. 
 
-* `cellSize`: `Tuple(2 x Floats)`:
-representing cell-size in the x- and y-direction.
+* ###### pixelType
 
-* `nativeExtent`: `Tuple(4 x Floats)`:
-representing XMin, YMin, XMax, YMax values of the native image coordinates.
+    > `String`
+    
+    representation of pixel type of the raster. 
+    These are the allowed values: {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} 
+    as described [here](http://docs.scipy.org/doc/numpy/reference/arrays.interface.html)
 
-* `nativeSpatialReference`: `Integer`:
-representing the EPSG code of the native image coordinate system.
+* ###### noData
 
-* `geodataXform`: `String`:
-representation of the associated XForm between native image and map coordinate systems.
+    > `ndarray(<bandCount> x <dtype>)`
+    
+    An array of one value per raster band representing NoData.
 
-* `extent`: `Tuple(4 x Floats)`:
-representing XMin, YMin, XMax, YMax values of the map coordinates.
+* ###### cellSize
 
-* `spatialReference`: `Integer`:
-representing the EPSG code of the raster's map coordinate system.
+    > `Tuple(2 x Floats)`
+    
+    representing cell-size in the x- and y-direction.
 
-* `colormap`: `Tuple(ndarray(int32), 3 x ndarray(uint8)`:
-A tuple of four arrays where the first array contains 32-bit integers corresponding to pixel values in the indexed raster. 
-The subsequent three arrays contain unsigned 8-bit integers corresponding to the Red, Green, and Blue components of the mapped color. 
-The sizes of all arrays must match and correspond to the number of colors in the RGB image. 
+* ###### nativeExtent
 
-* `rasterAttributeTable`: `Tuple(String, Tuple(Strings)`:
-A tuple of a string representing the path of the attribute table, and another tuple representing field names. 
-Use the information in this tuple with arcpy.da.TableToNumPyArray() to access the values.
+    > `Tuple(4 x Floats)`
+    
+    representing XMin, YMin, XMax, YMax values of the native image coordinates.
 
-* `levelOfDetails`: `Integer`:
-The number of level of details in the input raster.
+* ###### nativeSpatialReference
 
-* `origin`: `Tuple(Floats)`:
-Tuple of x- and y-coordinate of the origin. 
+    > `Integer`
+    
+    representing the EPSG code of the native image coordinate system.
 
-* `histogram`: `Tuple(<bandCount> x numpy.ndarray)`:
-Tuple where each entry is an array of histogram values of a band.
+* ###### geodataXform
 
-* `statistics`: `Tuple(<bandCount> x Dictionary)`:
-Tuple of statistics values. Each entry in the tuple is a dictionary containing the following attributes of band statistics:
+    > `String`
+    
+    representation of the associated XForm between native image and map coordinate systems.
 
-|Attribute|Data Type|Description|
-|:---|:---|:---|
-|`minimum`|`Float`|Approximate lowest value.
-|`maximum`|`Float`|Approximate highest value.
-|`mean`|`Float`|Approximate average value.
-|`standardDeviation`|`Float`|Approximate measure of spread of values about the mean. 
-|`skipFactorX`|`Integer`|Number of horizontal pixels between samples when calculating statistics.
-|`skipFactorY`|`Integer`|Number of vertical pixels between samples when calculating statistics.
+* ###### extent
+
+    > `Tuple(4 x Floats)`
+    
+    representing XMin, YMin, XMax, YMax values of the map coordinates.
+
+* ###### spatialReference
+
+    > `Integer`
+    
+    representing the EPSG code of the raster's map coordinate system.
+
+* ###### colormap
+
+    > `Tuple(ndarray(int32), 3 x ndarray(uint8)`
+    
+    A tuple of four arrays where the first array contains 32-bit integers corresponding to pixel values in the indexed raster. 
+    The subsequent three arrays contain unsigned 8-bit integers corresponding to the Red, Green, and Blue components of the mapped color. 
+    The sizes of all arrays must match and correspond to the number of colors in the RGB image. 
+
+* ###### rasterAttributeTable
+
+    > `Tuple(String, Tuple(Strings)`
+    
+    A tuple of a string representing the path of the attribute table, and another tuple representing field names. 
+    Use the information in this tuple with arcpy.da.TableToNumPyArray() to access the values.
+
+* ###### levelOfDetails
+
+    > `Integer`
+    
+    The number of level of details in the input raster.
+
+* ###### origin
+
+    > `Tuple(Floats)`
+    
+    Tuple of x- and y-coordinate of the origin. 
+
+* ###### histogram
+
+    > `Tuple(<bandCount> x numpy.ndarray)`
+    
+    Tuple where each entry is an array of histogram values of a band.
+
+* ###### statistics
+
+    > `Tuple(<bandCount> x Dictionary)`
+    
+    Tuple of statistics values. Each entry in the tuple is a dictionary containing the following attributes of band statistics:
+
+    |Attribute|Data Type|Description|
+    |:---|:---|:---|
+    |`minimum`|`Float`|Approximate lowest value.
+    |`maximum`|`Float`|Approximate highest value.
+    |`mean`|`Float`|Approximate average value.
+    |`standardDeviation`|`Float`|Approximate measure of spread of values about the mean. 
+    |`skipFactorX`|`Integer`|Number of horizontal pixels between samples when calculating statistics.
+    |`skipFactorY`|`Integer`|Number of vertical pixels between samples when calculating statistics.
 
 #### Note:
 * The tuple in `cellSize` and `maximumCellSize` attributes can be used to construct an `arcpy.Point` object.
@@ -351,7 +396,9 @@ Those are only available in `.getConfiguration()` or `.updateRasterInfo()`.
 #### Returns
 A dictionary with a numpy array containing pixel values in the `output_pixels` key and, 
 optionally, an array representing the mask in the `output_mask` key. 
-The shape of both arrays must match the `shape` argument. 
+The shape of both arrays must match the `shape` argument. The data type of the 
+`output_pixels` array should be as indicated in `props['pixelType']`, and the data type 
+of `output_mask` should be `u1`.
 
 ___
 # `.updateKeyMetadata()`
@@ -361,16 +408,28 @@ this method (if present) allows the python raster function to invalidate or over
 
 #### Arguments
 
-* `names`: `Tuple(Strings)` containing names of the properties being requested. 
-An empty tuple indicates that all properties are being requested. 
+* ###### names
 
-* `bandIndex`: `Integer` representing the raster band for which key metadata is being requested.  
-Values are zero-based. 
-And `bandIndex == -1` indicates that the request is for dataset-level key properties.
+    > `Tuple(string)` 
+    
+    containing names of the properties being requested.
+    An empty tuple indicates that all properties are being requested. 
 
-* `keyMetadata`: `dictionary`: 
-Keyword argument containing all currently known metadata (or a subset as defined by the names tuple). 
+* ###### bandIndex
 
+    > `Integer` 
+    
+    representing the raster band for which key metadata is being requested. 
+    Values are zero-based. 
+    And `bandIndex == -1` indicates that the request is for dataset-level key properties.
+
+* ###### keyMetadata
+
+    > `dictionary`
+    
+    Keyword argument containing all currently known metadata (or a subset as defined by the `names` tuple). 
+
+    
 ####Returns
 The updated keyMetadata dictionary.
 
@@ -387,35 +446,91 @@ must be available before execution can proceed.
 
 The `productInfo` keyword argument describes the current execution environment. It contains the following attributes:
 
-* `productName`: `String` representing the name of the product {`Desktop`, `Server`, `Engine`, ...}.
-* `version`: `String` representing the version associated with the product.
-* `path`: `String` containing the installation path of the product.
-* `major`: `Integer` representing the major version number of the product.
-* `minor`: `Float` representing the minor version number of the product.
-* `build`: `Integer` representing the build number associated with the product.
-* `spNumber`: `Integer` representing the service pack number, if applicable.
-* `spBuild`: `Integer` representing the service pack build, if applicable.
+* ###### productName
+
+    > `String` 
+    
+    This attribute contains the name of the product {`Desktop`, `Server`, `Engine`, ...}
+    
+* ###### version
+
+    > `String`
+    
+    This attribute contains the version associated with the product.
+    
+* ###### path
+
+    > `String`
+    
+    This attribute contains the installation path of the product.
+    
+* ###### major
+
+    > `Integer`
+    
+    This attribute contains the major version number of the product.
+    
+* ###### minor
+
+    > `Float`
+    
+    This attribute contains the minor version number of the product.
+    
+* ###### build
+
+    > `Integer`
+    
+    This attribute contains the build number associated with the product.
+    
+* ###### spNumber
+
+    > `Integer`
+    
+    This attribute contains the service pack number, if applicable.
+    
+* ###### spBuild
+
+    > `Integer`
+    
+    This attribute contains the service pack build, if applicable.
+    
+    
 
 #### Returns
 A dictionary containing an attribute that indicates whether licensing checks specific to this 
 python raster function has passed. The dictionary may contain additional attributes that 
 control additional licensing checks enforced by the Python Adapter:
 
-* `okToRun`: `Required` `Boolean` indicating whether it's OK to proceed with the use of this 
-raster function object. 
-This attribute must be present and, specifically, set to False for execution to halt. 
-Otherwise, it's assumed to be True (and, that it's OK to proceed). 
+* ###### okToRun
 
-* `message`: `Optional` `String` representing the message to be displayed to the user or logged 
-when `okToRun` is `False`.
+    > `Required` `Boolean` 
+    
+    This attribute indicates whether it's OK to proceed with the use of this raster function object. 
+    This attribute must be present and specifically set to `False` for execution to halt. 
+    Otherwise, it's assumed to be `True` and that it's OK to proceed. 
 
-* `productLevel`: `Optional` `String` representing the product license-level expected from the parent application. 
-Allowed values include {`Basic`, `Standard`, `Advanced`}. 
+* ###### message
 
-* `extension`: `Optional` `String` representing the name of the extension that must be available before 
-the Python Adapter is allowed to use this raster function. 
-The set of recognized extension names are enumerated [here](http://resources.arcgis.com/en/help/main/10.2/index.html#//002z0000000z000000). 
+    > `Optional` `String` 
+    
+    This attribute contains message to be displayed to the user when `okToRun` is `False`.
 
+* ###### productLevel
+
+    > `Optional` `String` 
+    
+    This attribute contains the product license-level expected from the parent application. 
+    Allowed values include: `Basic`, `Standard`, `Advanced`. 
+
+* ###### extension
+
+    > `Optional` `String` 
+    
+    This attribute contains the name of the extension that must be available before 
+    ArcGIS is allowed to use this raster function. The set of recognized extension names are 
+    enumerated [here](http://resources.arcgis.com/en/help/main/10.2/index.html#//002z0000000z000000). 
+
+    
 ```python
 def isLicensed(self, **productInfo): 
     major = productInfo.get('major', 0) 
