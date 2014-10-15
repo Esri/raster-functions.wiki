@@ -29,18 +29,53 @@ None
 A list of dictionary objects where each dictionary contains attributes that describe a parameter.
 These are the recognized attributes of a parameter: 
 
-* `name`: `String` keyword that uniquely identifies this parameter.
-* `dataType`: `String` representing the data type of the value held by this parameter. 
-Allowed values: {`numeric`, `string`, `raster`, `rasters`, `boolean`}
-* `value`: The default value associated with this parameter.
-* `required`: `Boolean` indicating whether this parameter is required or optional.
-* `displayName`: `String` representing a friendly name for this parameter. 
-Used in Python Adapter function's property page and other UI components
-* `domain`: `Tuple(Strings)` representing the set of allowed values for this parameter. 
-If specified, the property page shows a drop-down list pre-populated with these values. 
-This attribute is applicable only to parameters where `dataType='string'`.
-* `description`: `String` containing details on this parameter that's displayed as a tooltip in 
-the Python Adapter function's property page.
+* ###### name
+
+    > `String` 
+
+    This attribute contains a keyword that uniquely identifies this parameter in the set of 
+    parameters accepted by the raster function object.
+    
+
+* ###### dataType
+
+    > `String` 
+
+    This attribute contains a keyword representing the data type of the value held by this parameter. 
+    Allowed values are: `numeric`, `string`, `raster`, `rasters`, and `boolean`.
+
+* ###### value
+
+    This attribute contains the default value associated with this parameter.
+
+* ###### required
+  
+    > `Boolean` 
+    
+    This attribute contains a flag indicating whether this parameter is required or optional.
+
+* ###### displayName
+
+    > `String`
+  
+    This attribute contains text representing a friendly name for this parameter. 
+    The value of this attribute is used in Python raster function's property page and other UI components.
+
+* ###### domain
+  
+    > `Tuple(string)`
+
+    This attribute contains a tuple representing the set of allowed values for this parameter. 
+    If specified, the property page shows a drop-down list pre-populated with these values. 
+    This attribute is applicable only to parameters where `dataType='string'`.
+
+* ###### description
+
+    > `String`
+
+    This attribute contains text that describes the parameter in detail. The text is also 
+    displayed as a tooltip in the Python raster function's property page.
+
 
 
 ```Python
@@ -84,28 +119,40 @@ None
 
 A dictionary describing the configuration. These are the recognized attributes:
 
-* `extractBands`: `Optional` `Tuple(int)` Default: `None`: 
-Contains indexes of bands of the input raster that need to be extracted. 
-The first band has index 0. If unspecified, all bands of the input raster are available in `.updatePixels()`
+* ###### extractBands
 
-* `compositeRasters`: `Optional` `Boolean` Default: `False`: 
-Indicates whether all input rasters are composited as a single multi-band raster.
-If set to `True`, a raster by the name `composite` is available in `.updateRasterInfo()` and `.updatePixels()`.
+    > `Optional` `Tuple(int)` Default: `None`
+    
+    Contains indexes of bands of the input raster that need to be extracted. 
+    The first band has index 0. If unspecified, all bands of the input raster are available in `.updatePixels()`
 
-* `inheritProperties`: `Optional` `Integer` Default: `0xFF`: 
-Bitwise-OR'd integer that indicates the set of input raster properties that are inherited by the output raster. 
-If unspecified, all properties are inherited. These are the recognized values:
+* ###### compositeRasters
 
-|Value|Description|
-|:---|:---|
-|`1`|Pixel type|
-|`2`|NoData|
-|`4`|Dimensions (spatial reference, extent, and cell-size)
-|`8`|Resampling type|
+    > `Optional` `Boolean` Default: `False`
 
-* `invalidateProperties`: `Optional` `Integer` Default: `0`:
-A flag constructed as a bitwise-OR'd integer indicating the set of properties of the parent dataset that needs to be invalidated. 
-If unspecified, no property gets invalidated. These are the recognized values:
+    Indicates whether all input rasters are composited as a single multi-band raster.
+    If set to `True`, a raster by the name `composite` is available in `.updateRasterInfo()` and `.updatePixels()`.
+
+* ###### inheritProperties
+
+    > `Optional` `Integer` Default: `0xFF`
+
+    Bitwise-OR'd integer that indicates the set of input raster properties that are inherited by the output raster. 
+    If unspecified, all properties are inherited. These are the recognized values:
+
+    |Value|Description|
+    |:---|:---|
+    |`1`|Pixel type|
+    |`2`|NoData|
+    |`4`|Dimensions (spatial reference, extent, and cell-size)
+    |`8`|Resampling type|
+
+* ###### invalidateProperties
+
+    > `Optional` `Integer` Default: `0`
+
+    A flag constructed as a bitwise-OR'd integer indicating the set of properties of the parent dataset that needs to be invalidated. 
+    If unspecified, no property gets invalidated. These are the recognized values:
 
 |Value|Description|
 |:---|:---|
@@ -114,13 +161,19 @@ If unspecified, no property gets invalidated. These are the recognized values:
 |`4`|Histogram stored by the function raster dataset
 |`8`|The key properties stored by the function raster dataset
 
-* `padding`: `Optional` `Integer` Default: `0`: 
-The number of extra pixels needed on each side of input pixel blocks.
+* ###### padding
 
-* `inputMask`: `Optional` `Boolean` Default: `False`:
-Indicates whether NoData mask arrays associated with all *input* rasters are needed by this function for proper construction of output pixels and mask.
-Set this attribute to `True` only if you need the mask of the input raster(s) in the `.updatePixels()` method--perhaps to help you compute output mask. 
-For improved performance, input masks are **not** made available if this attribute is unspecified.
+  > `Optional` `Integer` Default: `0`
+
+  The number of extra pixels needed on each side of input pixel blocks.
+
+* ###### inputMask
+
+    > `Optional` `Boolean` Default: `False`
+
+    Indicates whether NoData mask arrays associated with all *input* rasters are needed by this function for proper construction of output pixels and mask.
+    Set this attribute to `True` only if you need the mask of the input raster(s) in the `.updatePixels()` method--perhaps to help you compute output mask. 
+    For improved performance, input masks are **not** made available if this attribute is unspecified.
 
 ```python
 def getConfiguration(self, **scalars):

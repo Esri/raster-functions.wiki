@@ -2,13 +2,15 @@
 
 Key metadata is the set of well-defined properties of an object. 
 
-## Raster Dataset 
+--------
 
-* ###### DataType
+#### Raster Dataset 
+
+* ##### DataType
 
     >`String` 
 
-    Indicates the type of the data source associated with the raster. 
+    Defines the type of the data source associated with the raster. 
     These are the recognized values:
 
     * `Generic`
@@ -23,198 +25,199 @@ Key metadata is the set of well-defined properties of an object.
     * `Vector-Direction`
     * `Vector-MagDir`
 
-    
-* ###### Footprint
-
-    >`String`
-
-    TODO
-
-* ###### AcquisitionDate
+   
+* ##### AcquisitionDate
 
     >`DATE`
 
     TODO
 
-* ###### CloudCover
+* ##### CloudCover
 
     >`Float`
 
     TODO
 
-* ###### SensorName
+* ##### SensorName
 
     >`String`
 
     TODO
 
-* ###### ProductName
+* ##### ProductName
 
     >`String`
 
     TODO
 
-* ###### SunAzimuth
+* ##### SunAzimuth
 
     >`Float`
 
     TODO
 
-* ###### SunElevation
+* ##### SunElevation
 
     >`Float`
 
     TODO
 
-* ###### SensorAzimuth
+* ##### SensorAzimuth
 
     >`Float`
 
     TODO
 
-* ###### SensorElevation
+* ##### SensorElevation
 
     >`Float`
 
     TODO
 
-* ###### OffNadir
+* ##### OffNadir
 
     >`Float`
 
     TODO
 
-* ###### BlockName
+* ##### BlockName
 
     >`String`
 
     TODO
 
-* ###### Variable
+* ##### Variable
 
     >`String`
 
     TODO
 
-* ###### Dimensions
+* ##### Dimensions
 
     >`String`
 
     TODO
 
-* ###### StdZ, StdZ_Max
+* ##### StdZ, StdZ_Max
 
     >`Float`
 
     TODO
 
-* ###### StdTime, StdTime_Max
+* ##### StdTime, StdTime_Max
 
     >`DATE`
 
     TODO
 
-* ###### StdPressure, StdPressure_Max
+* ##### StdPressure, StdPressure_Max
 
     >`Float`
 
     TODO
 
-* ###### StdTemperature, StdTemperature_Max
+* ##### StdTemperature, StdTemperature_Max
 
     >`Float`
 
     TODO
 
-* ###### Segmented
+* ##### Segmented
 
     >`Boolean`
 
     TODO
 
-* ###### PerspectiveX
+* ##### PerspectiveX
 
     >`Float`
 
     TODO
 
-* ###### PerspectiveY
+* ##### PerspectiveY
 
     >`Float`
 
     TODO
 
-* ###### PerspectiveZ
+* ##### PerspectiveZ
 
     >`Float`
 
     TODO
 
-* ###### Unit
+* ##### Unit
 
     >`String`
 
     TODO
 
+* ##### Footprint
+
+    >`Polygon`
+
+    TODO
     
     
-## Raster Bands
+--------
+    
+#### Raster Bands
 
-* ###### BandName
-
-    >`String`
-
-    TODO
-
-* ###### WavelengthMin, WavelengthMax
+* ##### BandName
 
     >`String`
 
     TODO
 
-* ###### SolarIrradiance
+* ##### WavelengthMin, WavelengthMax
+
+    >`String`
+
+    TODO
+
+* ##### SolarIrradiance
 
     >`Float`
 
     TODO
 
-* ###### RadianceGain
+* ##### RadianceGain
 
     >`Float`
 
     TODO
 
-* ###### RadianceBias
+* ##### RadianceBias
 
     >`Float`
 
     TODO
 
-* ###### SourceBandIndex
+* ##### SourceBandIndex
 
     >`Integer`
 
     TODO
 
-* ###### ReflectanceGain
+* ##### ReflectanceGain
 
     >`Float`
 
     TODO
 
-* ###### ReflectanceBias
+* ##### ReflectanceBias
 
     >`Float`
 
     TODO
 
-* ###### ThermalConstant_K1
+* ##### ThermalConstant_K1
 
     >`Float`
 
     TODO
 
-* ###### ThermalConstant_K2
+* ##### ThermalConstant_K2
 
     > `Float`
     
