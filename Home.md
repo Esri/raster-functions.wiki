@@ -22,7 +22,7 @@ There are several methods for applying functions depending on the structure of t
 
 |Type of dataset | Application method|
 |---|---|
-|Raster dataset or raster product | [Use the f(x) button in the Image Analysis Window. ](http://resources.arcgis.com/en/help/main/10.2/index.html#/Editing_functions_on_a_raster_dataset/009t000001zs000000/)|
+|Raster dataset or raster product | [Use the _f(x)_ button in the Image Analysis Window. ](http://resources.arcgis.com/en/help/main/10.2/index.html#/Editing_functions_on_a_raster_dataset/009t000001zs000000/)|
 |Mosaic dataset | [Use the property windows.](http://resources.arcgis.com/en/help/main/10.2/index.html#//009t00000045000000)|
 |Image Service | [Directly publish functions with the image service or allow the end user to apply them.](http://resources.arcgis.com/en/help/main/10.1/index.html#//0154000003w6000000) |
 
@@ -60,14 +60,15 @@ The Python Raster Function dialog has three components; the input Python module,
 The input Python module parameter will accept a Python script (.py) or a Cython file (.pyd). 
 After pointing to a Python file the rest of the dialog will be populated.
 
-**Choose a Class**
+### Choose a Class
 
 The class name parameter will contain the name of the class being used from the python script. 
 In most cases a Python script will contain one class although it is possible to have multiple classes in one Python script. 
 For example, within one script you could compute a number of different vegetation indices, such as NDVI, EVI, SAVI, TSAVI, etc. 
-Each index would be its own class. To select a class, type in the Class Name. By default the first class in the script will be used.
+Each index would be its own class. To select a class, type in the Class Name. 
+By default, the class that corresponds to the name of the module will be used.
 
-**Set Parameters**
+### Set Parameters
 
 The parameters are defined in the Python script and you can change the values of each parameter here. 
 For example, a function may have default values that are associated with a specific sensor, such as Landsat 8. 
@@ -94,6 +95,3 @@ This can be useful when creating many Local functions that may use the same refe
 * `Add copy of selected input`: Add a static copy of the selected function chain input. 
 A change in the copied function chain will not reflect this static copy. 
 This can be useful when creating many similar Local functions where there is a slight change in the function chains.
-
-
- 
