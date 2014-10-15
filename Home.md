@@ -4,7 +4,7 @@ Raster functions are operations that process imagery and raster datasets by appl
 Imagine you have imagery of the entire world and you want to calculate the Normalized Difference Vegetation Index (NDVI),
 which is computed like this:
 
-![NDVI = (NIR - Red) / (NIR + Red)](http://www.sciweavers.org/tex2img.php?eq=NDVI%3D%5Cfrac%7BNIR-Red%7D%7BNIR%2BRed%7D%20&bc=White&fc=Black&im=jpg&fs=18&ff=txfonts&edit=0)
+![NDVI = (NIR - Red) / (NIR + Red)](https://github.com/Esri/raster-functions/wiki/images/NDVI.png "NDVI = (NIR - Red) / (NIR + Red)") 
 
 The traditional approach is to take the red and near infrared bands, perform this calculation, 
 and write that into a new raster that shows NDVI. Remember, this is global imagery. 
@@ -55,7 +55,7 @@ to a script and the function dialog will be populated.
 Insert custom functions into a function chain by right clicking on an existing function or raster in the function dialog. 
 The Python Raster Function dialog has three components; the input Python module, the class name and the input parameters. 
 
-![Python Raster Function: Property Page](https://github.com/ArcGIS/raster-functions/wiki/images/PythonFunction_Properties_1.png "Python Raster Function: Property Page") 
+![Python Raster Function: Property Page](https://github.com/Esri/raster-functions/wiki/images/PythonFunction_Properties_1.png "Python Raster Function: Property Page") 
 
 The input Python module parameter will accept a Python script (.py) or a Cython file (.pyd). 
 After pointing to a Python file the rest of the dialog will be populated.
@@ -79,7 +79,7 @@ In this case when clicking on the value a drop down menu will appear. For more i
 that controls input parameters go to the [getParameterInfo()](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getparameterinfo) 
 section of the help document.
 
-![Python Raster Function: Multiple Rasters](https://github.com/ArcGIS/raster-functions/wiki/images/PythonFunction_MultipleRasters_1.png "Python Raster Function: Multiple Rasters") 
+![Python Raster Function: Multiple Rasters](https://github.com/Esri/raster-functions/wiki/images/PythonFunction_MultipleRasters_1.png "Python Raster Function: Multiple Rasters") 
 
 If the parameter type is set to `rasters` a user can click on the value section of the parameter and a second window will open. 
 This window allows you to add rasters from multiple sources. The following options are available when adding rasters from this dialog.
