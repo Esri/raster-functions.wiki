@@ -12,9 +12,12 @@ self.description = ""
 def getParameterInfo(self)
 def getConfiguration(self, **scalars)
 def updateRasterInfo(self, **kwargs)
+def selectRasters(self, tlc, shape, props)
 def updatePixels(self, tlc, shape, props, **pixelBlocks)
 def updateKeyMetadata(self, names, bandIndex, **keyMetadata)
 ```
+
+
 ___
 # `.getParameterInfo()`
 This method provides information on each parameter to the raster function. 
@@ -105,8 +108,8 @@ def getParameterInfo(self):
 ___
 
 # `.getConfiguration()`
-This method can manage how the output raster is constructed. 
-This method, if defined, controls aspects of parent dataset on which this raster function is applied.
+This method, if defined, manages how the output raster is constructed. 
+It also controls aspects of parent dataset on which this raster function is applied.
 Decisions in this method may be based on the user-updated values of one or more scalar (non-raster) parameters. 
 This method is invoked after `.getParameterInfo()` but before `.updateRasterInfo()` by which time all 
 rasters will have been loaded. 
@@ -186,6 +189,7 @@ def getConfiguration(self, **scalars):
       'inputMask': False                 # Don't need mask in .updatePixels. 
     }
 ```
+
 
 ___
 # `.updateRasterInfo()`
@@ -334,9 +338,18 @@ This method can update the values of the dictionary in `kwargs['output_info']` d
 
 
 ___
+# `.selectRasters()`
+
+This method, if defined, enables the Python raster function to define a subset of input rasters from which pixels are read 
+before being fed into the `updatePixels` method. 
+
+This method is only invoked when more than one parameter of type `raster` is defined in `getParameterInfo()`. 
+
+
+___
 # `.updatePixels()`
 
-This method can provide output pixels based on pixel blocks associated with all input rasters. 
+This method, if defined, provides output pixels based on pixel blocks associated with all input rasters. 
 A python raster function that doesn't actively modify output pixel values doesn't need to define this method. 
 
 #### Arguments
@@ -400,11 +413,13 @@ The shape of both arrays must match the `shape` argument. The data type of the
 `output_pixels` array should be as indicated in `props['pixelType']`, and the data type 
 of `output_mask` should be `u1`.
 
+
 ___
 # `.updateKeyMetadata()`
 
-This method can update dataset-level or band-level key metadata. When a request for a dataset's key metadata is made, 
-this method (if present) allows the python raster function to invalidate or overwrite specific requests. 
+This method, if defined, updates dataset-level or band-level key metadata. 
+When a request for a dataset's key metadata is made, this method allows the 
+python raster function to invalidate or overwrite specific requests. 
 
 #### Arguments
 
@@ -433,13 +448,14 @@ this method (if present) allows the python raster function to invalidate or over
 ####Returns
 The updated keyMetadata dictionary.
 
+
 ___
 # `.isLicensed()`
 
 This method, if defined, indicates whether this python raster function is licensed to execute. 
-This method is invoked soon after the function object is constructed. It enables the python
-raster function to halt execution--given information about the parent product and the context of execution. 
-It also allows the function to, optionally, indicate the expected product-level and the extension that 
+It's invoked soon after the function object is constructed. It enables the python
+raster function to halt execution, given information about the parent product and the context of execution. 
+It also allows the function to, optionally, indicate the expected product level and extension that 
 must be available before execution can proceed.  
 
 #### Arguments
