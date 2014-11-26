@@ -34,7 +34,7 @@ These are the recognized attributes of a parameter:
 
 * ###### name
 
-    > `String` 
+    > `Required`. `String`.
 
     This attribute contains a keyword that uniquely identifies this parameter in the set of 
     parameters accepted by the raster function object.
@@ -42,31 +42,33 @@ These are the recognized attributes of a parameter:
 
 * ###### dataType
 
-    > `String` 
+    > `Required`. `String`.
 
     This attribute contains a keyword representing the data type of the value held by this parameter. 
     Allowed values are: `numeric`, `string`, `raster`, `rasters`, and `boolean`.
 
 * ###### value
 
+    > `Required`. Default: `None`.
+
     This attribute contains the default value associated with this parameter.
 
 * ###### required
   
-    > `Boolean` 
+    > `Optional`. `Boolean`. Default: `False`.
     
     This attribute contains a flag indicating whether this parameter is required or optional.
 
 * ###### displayName
 
-    > `String`
+    > `Optional`. `String`. Default: Value specified in the `name` attribute.
   
     This attribute contains text representing a friendly name for this parameter. 
     The value of this attribute is used in Python raster function's property page and other UI components.
 
 * ###### domain
   
-    > `Tuple(string)`
+    > `Optional`. `Tuple(string)`. `None`.
 
     This attribute contains a tuple representing the set of allowed values for this parameter. 
     If specified, the property page shows a drop-down list pre-populated with these values. 
@@ -74,7 +76,7 @@ These are the recognized attributes of a parameter:
 
 * ###### description
 
-    > `String`
+    > `Optional`. `String`. Default: `None`.
 
     This attribute contains text that describes the parameter in detail. The text is also 
     displayed as a tooltip in the Python raster function's property page.
@@ -124,21 +126,21 @@ A dictionary describing the configuration. These are the recognized attributes:
 
 * ###### extractBands
 
-    > `Optional` `Tuple(int)` Default: `None`
+    > `Optional`. `Tuple(int)`. Default: `None`.
     
     Contains indexes of bands of the input raster that need to be extracted. 
     The first band has index 0. If unspecified, all bands of the input raster are available in `.updatePixels()`
 
 * ###### compositeRasters
 
-    > `Optional` `Boolean` Default: `False`
+    > `Optional`. `Boolean`. Default: `False`.
 
     Indicates whether all input rasters are composited as a single multi-band raster.
     If set to `True`, a raster by the name `composite` is available in `.updateRasterInfo()` and `.updatePixels()`.
 
 * ###### inheritProperties
 
-    > `Optional` `Integer` Default: `0xFF`
+    > `Optional`. `Integer`. Default: `0xFF`.
 
     Bitwise-OR'd integer that indicates the set of input raster properties that are inherited by the output raster. 
     If unspecified, all properties are inherited. These are the recognized values:
@@ -152,7 +154,7 @@ A dictionary describing the configuration. These are the recognized attributes:
 
 * ###### invalidateProperties
 
-    > `Optional` `Integer` Default: `0`
+    > `Optional`. `Integer`. Default: `0`.
 
     A flag constructed as a bitwise-OR'd integer indicating the set of properties of the parent dataset that needs to be invalidated. 
     If unspecified, no property gets invalidated. These are the recognized values:
@@ -166,13 +168,13 @@ A dictionary describing the configuration. These are the recognized attributes:
 
 * ###### padding
 
-  > `Optional` `Integer` Default: `0`
+  > `Optional`. `Integer`. Default: `0`.
 
   The number of extra pixels needed on each side of input pixel blocks.
 
 * ###### inputMask
 
-    > `Optional` `Boolean` Default: `False`
+    > `Optional`. `Boolean`. Default: `False`.
 
     Indicates whether NoData mask arrays associated with all *input* rasters are needed by this function for proper construction of output pixels and mask.
     Set this attribute to `True` only if you need the mask of the input raster(s) in the `.updatePixels()` method--perhaps to help you compute output mask. 
@@ -519,7 +521,7 @@ control additional licensing checks enforced by the Python Adapter:
 
 * ###### okToRun
 
-    > `Required` `Boolean` 
+    > `Required`. `Boolean`.
     
     This attribute indicates whether it's OK to proceed with the use of this raster function object. 
     This attribute must be present and specifically set to `False` for execution to halt. 
@@ -527,20 +529,20 @@ control additional licensing checks enforced by the Python Adapter:
 
 * ###### message
 
-    > `Optional` `String` 
+    > `Optional`. `String`.
     
     This attribute contains message to be displayed to the user when `okToRun` is `False`.
 
 * ###### productLevel
 
-    > `Optional` `String` 
+    > `Optional`. `String`.
     
     This attribute contains the product license-level expected from the parent application. 
     Allowed values include: `Basic`, `Standard`, `Advanced`. 
 
 * ###### extension
 
-    > `Optional` `String` 
+    > `Optional`. `String`.
     
     This attribute contains the name of the extension that must be available before 
     ArcGIS is allowed to use this raster function. The set of recognized extension names are 
