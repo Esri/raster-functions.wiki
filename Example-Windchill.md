@@ -55,3 +55,26 @@ short and long descriptors of our raster function.
         ]
 ```
 
+Now, we define a function that describes what our raster function needs from the user or any component that interacts with our function. 
+The details of this function are described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getparameterinfo).
+
+We just want two things from outside: both rasters. We indicate that using the `dataType` attribute of each parameter. 
+And, here, these parameters are represented by keywords `temperature` and `ws`.
+We'll use keywords to interact with various aspects of these input rasters later in our function. 
+The description appears as tool-tips in most applications that interact with our function providing users with meaningful context.
+
+
+```Python
+    def getConfiguration(self, **scalars):
+        return {
+          'inheritProperties': 4 | 8,               # inherit all but the pixel type and NoData from the input raster
+          'invalidateProperties': 2 | 4 | 8,        # invalidate statistics & histogram on the parent dataset because we modify pixel values. 
+          'inputMask': False                        # Don't need input raster mask in .updatePixels(). Simply use the inherited NoData. 
+        }
+```
+
+Next, we define a function that controls how our output raster get pre-constructed by ArcGIS.
+The details of this function are described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getconfiguration).
+
+
+...TO BE CONTINUED.
