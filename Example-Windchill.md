@@ -58,10 +58,11 @@ short and long descriptors of our raster function.
 Now, we define a function that describes what our raster function needs from the user or any component that interacts with our function. 
 The details of this function are described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getparameterinfo).
 
-We just want two things from outside: both rasters. We indicate that using the `dataType` attribute of each parameter. 
+We need only two things from outside: both rasters. We indicate that using the `dataType` attribute of each parameter. 
 And, here, these parameters are represented by keywords `temperature` and `ws`.
 We'll use keywords to interact with various aspects of these input rasters later in our function. 
-The description appears as tool-tips in most applications that interact with our function providing users with meaningful context.
+The `description` appears as tooltip in most applications that interact with our function providing users with meaningful context 
+against each parameter.
 
 
 ```Python
