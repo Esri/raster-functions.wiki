@@ -22,14 +22,14 @@ class Windchill():
 
 We imported the [NumPy package](http://www.numpy.org) to enable the use of multidimensional arrays.
 Then, we define a [class](https://docs.python.org/2/tutorial/classes.html) that encapsulates the behavior and state of our Python raster function. 
-Unless you plan to house multiple raster function in this one module, I'd recommend that your class name match your module name.
+Unless you plan to house multiple raster functions in this one module, I'd recommend that your class name match your module name.
 
-Next, we define the special [__init__() method](https://docs.python.org/2/reference/datamodel.html#object.__init__) that will allows 
+Next, we define the [`__init__()` method](https://docs.python.org/2/reference/datamodel.html#object.__init__) that allows
 us customize our function object (a specific instance of our Windchill class) as soon as it's created.
 
-Here we are setting the `name` and `description` attributes of the object using the 
+Here, we are setting the `name` and `description` attributes of the object using the 
 [self variable](https://freepythontips.wordpress.com/2013/08/07/the-self-variable-in-python-explained) 
-that represents the newly created instance.  
+that represents a newly created instance.  
 
 These two attributes of a python raster function object are recognized by ArcGIS as 
 short and long descriptors of our raster function. 
@@ -80,7 +80,71 @@ Next, we define a function that controls how the input rasters are read *and* ho
         }
 ```
 
-The details of this function are described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getconfiguration).
+This function is described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getconfiguration) in detail.
 
+---------------------------------------
 
+By now, ArcGIS has all the parameters from us (via `getConfiguration()`) on how the input rasters will be read and 
+how output raster will be constructed. ArcGIS loads the input rasters and gathers information associated with each of those input rasters. 
+It also collects the user-specified value associated with each non-raster input parameter. All this information is placed in a Python dictionary and 
+supplied to us via the `updateRasterInfo()` method with the expectation that we'll deliver the gory details of the output raster. 
+
+In this example, there are no non-raster inputs and we need no additional information from our input rasters 
+in order to update output raster information. 
+
+```Python
+    def updateRasterInfo(self, **kwargs):
+        kwargs['output_info']['bandCount'] = 1      # output is a single band raster
+        kwargs['output_info']['statistics'] = ()    # we know nothing about the stats of the outgoing raster. 
+        kwargs['output_info']['histogram'] = ()     # we know nothing about the histogram of the outgoing raster.
+        kwargs['output_info']['pixelType'] = 'f4'   
+        return kwargs
+```
+
+This function is described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updaterasterinfo) in detail.
+
+---------------------------------------
+
+All this work was in preparation for this one function, `updatePixels`, that's expected to use pixels from all (applicable) 
+input rasters to deliver pixels of the output raster... as efficiently as possible.
+
+Pixels are transferred between Python and ArcGIS using [NumPy arrays](http://docs.scipy.org/doc/numpy/reference/arrays.html).
+In this example, we reference the two pixel blocks from the two input rasters made available to us via the pixelBlocks dictionary using 
+`ws_pixels` and `temperature_pixels` as key. The first part of each key corresponds to the name attribute of the raster
+as defined in the `.getparameterinfo` method.
+
+So, we reference these arrays and upcast them (if needed) to 32-bit floating-point values, 
+and then compute the outBlock containing windchill values using (this equation from NWS)[http://www.nws.noaa.gov/os/windchill/index.shtml].
+
+```Python
+    def updatePixels(self, tlc, size, props, **pixelBlocks):
+        ws = np.array(pixelBlocks['ws_pixels'], dtype='f4')
+        t = np.array(pixelBlocks['temperature_pixels'], dtype='f4')
+
+        ws16 = np.power(ws, 0.16)
+        outBlock = 35.74 + (0.6215 * t) - (35.75 * ws16) + (0.4275 * t * ws16)
+        pixelBlocks['output_pixels'] = outBlock.astype(props['pixelType'])
+        return pixelBlocks
+```
+
+This function is described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updatepixels) in detail.
+
+---------------------------------------
+
+```Python
+    def updateKeyMetadata(self, names, bandIndex, **keyMetadata):
+        if bandIndex == -1:
+            keyMetadata['datatype'] = 'Scientific'
+            keyMetadata['datatype'] = 'Windchill'
+        elif bandIndex == 0:
+            keyMetadata['wavelengthmin'] = None     # reset inapplicable band-specific key metadata 
+            keyMetadata['wavelengthmax'] = None
+            keyMetadata['bandname'] = 'Winchill'
+        return keyMetadata
+```
+
+This function is described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updatekeymetadata) in detail.
+        
+---------------------------------------
+        
 ...TO BE CONTINUED.
