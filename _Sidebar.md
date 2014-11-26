@@ -26,6 +26,6 @@
   * [[Debugging|Debugging]]
 
 * **[[Examples]]**
-  * [[Heat Index]]
+  * [[Wind Chill|Example-Windchill#step-by-step-the-windchill-raster-function]]
   * [[Multidirectional Hillshade]]
   * [[Anomaly]]
