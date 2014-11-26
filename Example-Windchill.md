@@ -1,14 +1,15 @@
 # Step-by-step: The Windchill Raster Function
 
-In this section we explore the key steps involved in creating a simple raster function 
-that relies on two rasters to compute its results.  In this example, we'll construct a 
-raster that represents [wind chill](http://en.wikipedia.org/wiki/Wind_chill) using two 
-rasters representing air temperature and wind-speed.
+In this section, we explore the key steps involved in creating a simple raster function 
+that relies on two rasters to compute its results.  We'll construct and compute a 
+raster representing [wind chill](http://en.wikipedia.org/wiki/Wind_chill) using two input 
+rasters that represent air temperature and wind-speed.
  
+---------------------------------------
+
 First, let's examine the [Windchill](https://github.com/Esri/raster-functions/blob/master/functions/Windchill.py) 
 [Python module](https://docs.python.org/2/tutorial/modules.html).
 
- 
 ```Python
 import numpy as np
 
@@ -32,6 +33,8 @@ that represents the newly created instance.
 
 These two attributes of a python raster function object are recognized by ArcGIS as 
 short and long descriptors of our raster function. 
+
+---------------------------------------
 
 ```Python
     def getParameterInfo(self):
@@ -64,6 +67,7 @@ We'll use keywords to interact with various aspects of these input rasters later
 The `description` appears as tooltip in most applications that interact with our function providing users with meaningful context 
 against each parameter.
 
+---------------------------------------
 
 ```Python
     def getConfiguration(self, **scalars):
