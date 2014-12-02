@@ -36,8 +36,8 @@ short and long descriptors of our raster function.
 
 ---------------------------------------
 
-Now, we define a function that describes what our raster function needs from the user or any component that interacts with our function. 
-The details of this function are described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getparameterinfo).
+Now, we define a method that describes the input parameters to our raster function. 
+The details of this method are described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getparameterinfo).
 
 ```Python
     def getParameterInfo(self):
@@ -80,7 +80,7 @@ Next, we define a function that controls how the input rasters are read *and* ho
         }
 ```
 
-This function is described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getconfiguration) in detail.
+This method is described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getconfiguration) in detail.
 
 ---------------------------------------
 
@@ -101,20 +101,24 @@ in order to update output raster information.
         return kwargs
 ```
 
-This function is described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updaterasterinfo) in detail.
+This method is described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updaterasterinfo) in detail.
 
 ---------------------------------------
 
-All this work was in preparation for this one function, `updatePixels`, that's expected to use pixels from all (applicable) 
-input rasters to deliver pixels of the output raster... as efficiently as possible.
+All this work was in preparation for one function: `updatePixels()`. It's expected to deliver pixels of the output raster as efficiently as possible, 
+given:
+
+  - information on all input rasters and user-specified values of all scalar parameters (in `updateRasterInfo()`), 
+  - applicable values derived from those pieces of information,  and
+  - pixels of the input rasters (supplied as arguments to the `updatePixels()` method).
 
 Pixels are transferred between Python and ArcGIS using [NumPy arrays](http://docs.scipy.org/doc/numpy/reference/arrays.html).
 In this example, we reference the two pixel blocks from the two input rasters made available to us via the pixelBlocks dictionary using 
 `ws_pixels` and `temperature_pixels` as key. The first part of each key corresponds to the name attribute of the raster
-as defined in the `.getparameterinfo` method.
+as defined in the `getParameterinfo()` method.
 
 So, we reference these arrays and upcast them (if needed) to 32-bit floating-point values, 
-and then compute the outBlock containing windchill values using (this equation from NWS)[http://www.nws.noaa.gov/os/windchill/index.shtml].
+and then compute the outBlock containing windchill values using [this equation from NWS](http://www.nws.noaa.gov/os/windchill/index.shtml).
 
 ```Python
     def updatePixels(self, tlc, size, props, **pixelBlocks):
@@ -127,7 +131,7 @@ and then compute the outBlock containing windchill values using (this equation f
         return pixelBlocks
 ```
 
-This function is described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updatepixels) in detail.
+This method is described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updatepixels) in detail.
 
 ---------------------------------------
 
@@ -143,7 +147,7 @@ This function is described [here](https://github.com/Esri/raster-functions/wiki/
         return keyMetadata
 ```
 
-This function is described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updatekeymetadata) in detail.
+This method is described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updatekeymetadata) in detail.
         
 ---------------------------------------
         
