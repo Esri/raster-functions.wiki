@@ -1,9 +1,9 @@
 # Anatomy of a Python Raster Function
 
 This section describes methods that must be implemented by a class to be accepted by 
-the *Python Adapter* as a raster function. These methods enables ArcGIS and the end-user 
-to have a "conversation" with your raster function towards obtaining updated 
-properties, pixel values, mask, and key metadata associated with the processed raster.
+ArcGIS *Python Raster Function*. These methods enables ArcGIS and the end-user 
+to have a "conversation" with your raster function towards obtaining 
+properties, pixel values, mask, and metadata associated with the processed raster.
 
 ```Python
 self.name = ""
@@ -220,7 +220,8 @@ and <propertyName> is an aspect of the raster information.
 If <rasterName> represents a parameter of type rasters, `dataType='rasters'`, then 
 `kwargs['<rasterName>_info']` is a tuple of raster-info dictionaries.
 
-`kwargs['output_info']` is always available and populated with values inherited from the first raster and based on the attributes returned by `.getConfiguration()`.
+`kwargs['output_info']` is always available and populated with values inherited from the first raster and based on 
+the attributes returned by `.getConfiguration()`.
 
 These are the properties associated with a raster information:
 
@@ -307,6 +308,24 @@ These are the properties associated with a raster information:
     
     Tuple of x- and y-coordinate of the origin. 
 
+* ###### resampling
+
+    > `Optional`. `Boolean`. Default: `False`.
+    
+    Indicates whether the Python raster function is capable of delivering pixels that have been resampled to match the resolution of the request. 
+    
+    When `resampling` is `False`, the `.updatePixels()` method receives pixel blocks of the input raster at the *native resolution* of the input
+    (or at the resolution of any image pyramid closest to the request resolution). 
+    Each pixel block corresponding to the output raster that's delivered by `.updatePixels()`--still in native resolution--eventually 
+    gets resampled by ArcGIS to match request resolution. 
+   
+    When `resampling` is `True`, the `.updatePixels()` method receives resampled pixel blocks of the input raster at *request resolution* and,
+    therefore, delivers output pixel blocks in request resolution. 
+        
+    Note: The resolution of the output raster is made available to Python raster function's `.selectRasters()` and `.updatePixels()` 
+    methods via the `cellSize` property. 
+    
+    
 * ###### histogram
 
     > `Tuple(<bandCount> x numpy.ndarray)`
@@ -517,7 +536,7 @@ The `productInfo` keyword argument describes the current execution environment. 
 #### Returns
 A dictionary containing an attribute that indicates whether licensing checks specific to this 
 python raster function has passed. The dictionary may contain additional attributes that 
-control additional licensing checks enforced by the Python Adapter:
+control additional licensing checks enforced by ArcGIS Python Raster Function:
 
 * ###### okToRun
 
