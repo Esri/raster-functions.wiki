@@ -5,38 +5,44 @@
 
 #### FRAMES table
 
-* ##### DataType
+* ##### Raster
 
-    >`String` 
+    > `Required`. `String`.
 
-    Defines the type of the data source associated with the raster. 
-    These are the recognized values:
-
-    * `Generic`
-    * `Elevation`
-    * `Processed`
-    * `Thematic`
-    * `Scientific`
-    * `Vector-U`
-    * `Vector-V`
-    * `Vector-UV`
-    * `Vector-Magnitude`
-    * `Vector-Direction`
-    * `Vector-MagDir`
-
+    This is the path to the image file/raster dataset or Raster Field if the Frames table is a feature class with Raster field or raster catalog.
    
-* ##### AcquisitionDate
+* ##### CameraID 
 
-    >`DATE`
+    > `Required`. `String`.
 
-    TODO
+    This is the unique string key to match the value of the `CameraID` field in the Cameras table where the interior orientation parameter is stored.
+    
 
-* ##### CloudCover
+* ##### PrespectiveX
 
-    >`Float`
+    > `Required`. `Float`.
 
-    TODO
+    X-coordinate of the perspective center in ground coordinate system. Currently geographic coordinate system units are not supported.
 
+* ##### PrespectiveY
+
+    > `Required`. `Float`.
+
+    Y-coordinate of the perspective center in ground coordinate system. Currently geographic coordinate system units are not supported.
+
+* ##### PrespectiveZ
+
+    > `Required`. `Float`.
+
+    Z-coordinate of the perspective center in ground coordinate system. Currently geographic coordinate system units are not supported.
+
+    
+    
+    
+    
+    
+    
+    
 * ##### SensorName
 
     >`String`
