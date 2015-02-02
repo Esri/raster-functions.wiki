@@ -2,52 +2,55 @@
 
 Frame Camera raster type allows you to manage imagery data captured by various aerial cameras, such as Icaros, UltraCam, etc. in mosaic dataset. 
 
-In order to let ArcGIS ingest frame camera data to mosaic dataset, the user will need to convert the camera parameters and frame information into two tables – the Frames table and the Cameras table. 
-For details information about what information is required, please refer to the Frames and Cameras table schema below.  
+In order to let ArcGIS ingest frame camera data to mosaic dataset, the user will need to convert the camera parameters and frame information into two tables – the *Frames* table and the *Cameras* table. 
+For details information about what information is required, please refer to the *Frames* and *Cameras* table schema below.  
 
 For any types of aerial cameras, not limited to the commercial large aircraft cameras listed above, even light-weighted UAVs, 
-if the camera and frame information required by Esri’s Frames and Cameras table schema is provided, the imagery data can be added into mosaic dataset. 
+if the camera and frame information required by Esri’s *Frames* and *Cameras* table schema is provided, the imagery data can be added into mosaic dataset. 
 
 
 --------
 
-#### FRAMES table
+#### The *FRAMES* table
 
-The Frames table contains camera information that is specific to each frame, such as frame camera image path, perspective X/Y/Z coordinate and omega/phi/kappa. 
+A *Frames* table contains camera information that is specific to each frame, such as frame camera image path, perspective X/Y/Z coordinate and omega/phi/kappa. 
 The table defines the specification of parameters that control exterior orientation (EO) of the camera. 
 
-Note: You can also store camera parameter values in the Frames table. 
-And camera parameter's definition in the Frames table takes precedence over its definition in the Cameras table.
+Note: You can also store camera parameter values in the *Frames* table. 
+And camera parameter's definition in the *Frames* table takes precedence over its definition in the *Cameras* table.
 
-Here is the list of fields may appear in the Frames table:
+Here is the list of fields may appear in the *Frames* table:
 
 
 * ##### Raster
 
-    > `Required`. `String`.
+    > `Required`. `String` or `Raster`.
 
-    This is the path to the image file/raster dataset or Raster Field if the Frames table is a feature class with Raster field or raster catalog.
+    The path to the image file when `Raster` is a string field in a table or a feature class. 
+    If the *Frames* table comes as a [mosaic dataset](http://resources.arcgis.com/en/help/main/10.2/index.html#//009t0000002z000000), 
+    a raster catalog, or a feature class with a Raster field, it contains the managed or unmanaged raster dataset.
 
    
 * ##### CameraID 
 
     > `Required`. `String`.
 
-    This is the unique string key to match the value of the `CameraID` field in the Cameras table where the interior orientation parameter is stored.
+    The foreign key that identifies the row in the *Cameras* table that contains interior orientation parameters of the camera.
+    This parameter is optional if all required fields of the *Cameras* table are defined in the *Frames* table. 
     
 
 * ##### PrespectiveX, PrespectiveY, PrespectiveZ
 
     > `Required`. `Float`.
 
-    X-, Y-, and Z-coordinate of the perspective center in ground coordinate system. 
+    X-, Y-, and Z-coordinates of the perspective center in ground coordinate system as defined by the `SRS` field. 
 
 
 * ##### Omega, Phi, Kappa
 
     > `Optional`. `Float`. Units: `degrees`
     
-    The rotational angle about the camera x-, y-, and z-axis.
+    The rotational angle about the camera x-, y-, and z-axes.
 
     
 * ##### Matrix
@@ -55,29 +58,23 @@ Here is the list of fields may appear in the Frames table:
     > `Optional`. `String`.
     
     Defines the space- or semicolon-delimited set of 9 floating-point coefficients of the collinearity matrix describing points in film, image, and ground.
-    The FRAMES table has to have either the Omega/Phi/Kappa fields or the Matrix field in order for the data to be added to the mosaic dataset. 
+    The *Frames* table has to have either the `Omega`/`Phi`/`Kappa` fields or the `Matrix` field in order to completely define the exterior orientation.
     If both types of EO exist in the table, the transformation matrix value will be used. 
 
     
 * ##### Shape
 
-    > `Optional`. `String`.
+    > `Optional`. `Geometry`.
     
-    Polygon identifying the region containing valid image data. This polygon becomes the footprint of the corresponding mosaic dataset item.
+    A polygon identifying the region containing valid image data which would then define the footprint of the corresponding mosaic dataset item. 
+    It defaults to the extents of the raster transformed to map coordinates. 
 
 
 * ##### Name
 
     > `Optional`. `String`.
     
-    Friendly name identifying the image (if missing, image file name is used).
-
-
-* ##### Tag
-
-    > `Optional`. `String`.
-    
-    This field is used in raster function template processing. Tag usually defines which type of raster the image is, for example, MS for multi-spectral, Pan for panchromatic. 
+    Friendly name identifying the image. The parameter defaults to the base file name of the image.
 
 
 * ##### Tag
@@ -107,21 +104,21 @@ Here is the list of fields may appear in the Frames table:
 
 --------
     
-#### CAMERAS table
+#### The *CAMERAS* table
 
 
-The Camera table contains parameters that are unique to each camera such as focal length, principle point coordinate X/Y, affine transformation coefficients, which defines the interior orientation (IO) of the camera. 
+Each row in the *Cameras* table describes a camera--by defining interior orientation parameters like focal length, principle point, and the transformation between image- and film-space.
 
 Note: we expect the values for the parameters based on a couple of rules 
 1.	The origin of the film coordinate is at the center of the film
-Here is the list of fields may appear in the Cameras table.
+Here is the list of fields may appear in the *Cameras* table.
 
 
 * ##### CameraID
 
     > `Required`. `String`.
 
-    This is the key field that uniquely identifies a cammera. It neeeds to match the value of the `CameraID` field in the Frames table.
+    This is primary key field uniquely identifies a cammera. It neeeds to match the value of the `CameraID` field in the *Frames* table.
 
 
 * ##### FocalLength
@@ -135,7 +132,7 @@ Here is the list of fields may appear in the Cameras table.
 
     > `Optional`. `Float`. Units: `microns`
 
-    X- and Y-coordinate offset of the principal point of autocollimation.
+    X- and Y-coordinates of offset of the principal point of autocollimation.
 
 
 * ##### A0, A1, A2, B0, B1, B2
@@ -269,6 +266,7 @@ Here is the list of fields may appear in the Cameras table.
     > `Optional`. `String`. Units: `mm`
 
     Specifies the set of five space- or semicolon-delimited Konrady coefficients describing radial distortion, for example, 0;0;0;0;0	
+    ![Radial distortion](https://github.com/Esri/raster-functions/wiki/images/FrameCamera_RadialDistortion_Konrady.png) 
 
 
 * ##### RadialDistances

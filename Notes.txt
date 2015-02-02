@@ -1,5 +1,6 @@
 Frame Camera:
+  http://www.sciweavers.org/free-online-latex-equation-editor
   Konrady: 
-    X'_{usgs} =& X\cdot\big(K_0 \; + \; K_1\cdot r^{3} \; + \; K_2\cdot r^{5}\big) \\
-    X'_{esri} \ =& X\cdot\big(K_0 \; + \; K_1\cdot r^{2} \; + \; K_2\cdot r^{4}\big) \\
+    x' \ =& x\cdot\big(K_0 \; + \; K_1\cdot r^{2} \; + \; K_2\cdot r^{4} + \; K_3\cdot r^{6} + \; K_4\cdot r^{8}\big)\\
+    y' \ =& y\cdot\big(K_0 \; + \; K_1\cdot r^{2} \; + \; K_2\cdot r^{4} + \; K_3\cdot r^{6} + \; K_4\cdot r^{8}\big)\\
     Font: Mathpple, 18pt, PNG
