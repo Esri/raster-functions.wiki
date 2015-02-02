@@ -137,7 +137,7 @@ Here is the list of fields may appear in the *Cameras* table.
 
 * ##### A0, A1, A2, B0, B1, B2
 
-    > `Required`. `String`.
+    > `Required`. `Float`.
 
     Coefficient of the affine transformation that establishes a relationship between image-space and film-space. The direction of this transformation is indicated using the `AffineDirection` field. 
     If `AffineDirection` field does not exist, default is image-space to film-space.
@@ -163,21 +163,21 @@ Here is the list of fields may appear in the *Cameras* table.
 
 * ##### NRows, NCols
 
-    > `Optional`. `Float`.
+    > `Optional`. `Integer`.
 
     Number of rows and columns of pixels in the image.
 
 
 * ##### NBands
 
-    > `Optional`. `Float`.
+    > `Optional`. `Integer`.
 
     Number of bands in the image.
 
 
 * ##### PixelType
 
-    > `Optional`. `String`.
+    > `Optional`. `String` or `Integer`.
 
     The pixel type of the image described as numeric value matching rstPixelType. Give either the string or the number, for example, 8_BIT_UNSIGNED or 3.
     Numeric value domain: 
@@ -188,7 +188,7 @@ Here is the list of fields may appear in the *Cameras* table.
 
 * ##### SRS
 
-    > `Optional`. `String`.
+    > `Optional`. `String` or `Numeric`.
 
     Coordinate system associated with the perspective point as WKT-PRJ string or file path or EPSG code. Defaults to data-specified or mosaic dataset SR.
 
