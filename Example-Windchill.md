@@ -1,9 +1,8 @@
 # Step-by-step: The Windchill Raster Function
 
-In this section, we explore the key steps involved in creating a simple raster function 
-that relies on two rasters to compute its results.  We'll construct and compute a 
-raster representing [wind chill](http://en.wikipedia.org/wiki/Wind_chill) using two input 
-rasters that represent air temperature and wind-speed.
+In this section, we describe the key steps involved in creating a function 
+that computes a raster representing [wind chill](http://en.wikipedia.org/wiki/Wind_chill) 
+given two input rasters that represent air temperature and wind-speed.
  
 ---------------------------------------
 
@@ -20,14 +19,15 @@ class Windchill():
         self.description = "This function computes wind chill on the Fahrenheit scale given wind speed and air temperature.
 ```
 
-We imported the [NumPy package](http://www.numpy.org) to enable the use of multidimensional arrays.
-Then, we define a [class](https://docs.python.org/2/tutorial/classes.html) that encapsulates the behavior and state of our Python raster function. 
-Unless you plan to house multiple raster functions in this one module, I'd recommend that your class name match your module name.
+We import [NumPy](http://www.numpy.org) to enable the use of multidimensional arrays.
+The Windchill [class](https://docs.python.org/2/tutorial/classes.html) encapsulates the behavior and 
+state of our Python raster function. Unless you plan to house multiple raster functions in this one module, 
+we recommend that your class name match your module name.
 
-Next, we define the [`__init__()` method](https://docs.python.org/2/reference/datamodel.html#object.__init__) that allows
+Next, the [`__init__()` method](https://docs.python.org/2/reference/datamodel.html#object.__init__) allows
 us customize our function object (a specific instance of our Windchill class) as soon as it's created.
 
-Here, we are setting the `name` and `description` attributes of the object using the 
+Here, we setting the `name` and `description` attributes of the object using the 
 [self variable](https://freepythontips.wordpress.com/2013/08/07/the-self-variable-in-python-explained) 
 that represents a newly created instance.  
 
@@ -61,15 +61,17 @@ The details of this method are described [here](https://github.com/Esri/raster-f
         ]
 ```
 
-We need only two things from outside: both rasters. We indicate that using the `dataType` attribute of each parameter. 
-And, here, these parameters are represented by keywords `temperature` and `ws`.
-We'll use keywords to interact with various aspects of these input rasters later in our function. 
+We need only two inputs from the user: the rasters. 
+The two parameters are identified via keywords `temperature` and `ws`.
+We'll use these keywords to interact with various aspects of these input rasters later in our function. 
+We indicate each is a raster using the `dataType` attribute of each parameter. 
 The `description` appears as tooltip in most applications that interact with our function providing users with meaningful context 
 against each parameter.
 
 ---------------------------------------
 
-Next, we define a function that controls how the input rasters are read *and* how the output raster gets pre-constructed by ArcGIS.
+Next, we define a function that controls how the input rasters are read *and* how the 
+output raster gets pre-constructed by ArcGIS.
 
 ```Python
     def getConfiguration(self, **scalars):
@@ -150,5 +152,5 @@ This method is described [here](https://github.com/Esri/raster-functions/wiki/Py
 This method is described [here](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updatekeymetadata) in detail.
         
 ---------------------------------------
-        
+
 ...TO BE CONTINUED.
