@@ -1,4 +1,4 @@
-# Image Processing and Analysis
+# Raster Functions
 
 Raster functions are operations that process imagery and raster datasets by applying the processing directly to the pixels. 
 Imagine you have imagery of the entire world and you want to calculate the Normalized Difference Vegetation Index (NDVI),
@@ -26,6 +26,7 @@ There are several methods for applying functions depending on the structure of t
 |Mosaic dataset | [Use the property windows.](http://resources.arcgis.com/en/help/main/10.2/index.html#//009t00000045000000)|
 |Image Service | [Directly publish functions with the image service or allow the end user to apply them.](http://resources.arcgis.com/en/help/main/10.1/index.html#//0154000003w6000000) |
 
+
 # The Python Raster Function
 
 One of the main reasons this repository was created was to have a community where users can learn how to create 
@@ -49,6 +50,7 @@ Python raster functions are inserted into function chains just like any other fu
 It accepts one of two inputs: a .py file or a .pyd (complied Cython) file. 
 The parameters for the function are controlled within the Python script, therefore end users can simply point 
 to a script and the function dialog will be populated.
+
 
 # Using a Custom Function
 
@@ -95,3 +97,18 @@ This can be useful when creating many Local functions that may use the same refe
 * `Add copy of selected input`: Add a static copy of the selected function chain input. 
 A change in the copied function chain will not reflect this static copy. 
 This can be useful when creating many similar Local functions where there is a slight change in the function chains.
+
+
+#Raster Function Templates
+
+Raster function templates can be use to store and share a function chains.  
+These function templates can be applied  to a mosaic datasets, rasters and image services. 
+
+A raster function template (*.RFT.xml) can be created from any function chain and used as:
+
+* A template describing a function chain to apply when adding raster data to a mosaic dataset
+* A function chain to apply to a selection of rasters in a mosaic dataset
+* A function chain to apply to a mosaic dataset
+* A template used to add raster data to a mosaic dataset using the Table raster type
+* A process to apply to an image service using REST that is processed on the server
+
