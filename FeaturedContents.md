@@ -1,4 +1,5 @@
-# Featured Raster Functions and Templates
+# Featured Contents
+
 
 * #### NDVI
 
