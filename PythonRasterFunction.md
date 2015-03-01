@@ -1,26 +1,78 @@
 # Anatomy of a Python Raster Function
 
-This section describes methods that must be implemented by a class to be accepted by 
-ArcGIS *Python Raster Function*. These methods enables ArcGIS and the end-user 
-to have a "conversation" with your raster function towards obtaining 
-properties, pixel values, mask, and metadata associated with the processed raster.
+This chapter contains details needed to implement a new 
+[*raster function*](https://github.com/Esri/raster-functions/wiki#raster-functions) in a 
+[Python module](https://docs.python.org/2/tutorial/modules.html). Every raster function needs 
+to interact with applications on aspects related to pixel data, mask, metadata, and 
+[properties](http://desktop.arcgis.com/en/desktop/latest/manage-data/raster-and-images/raster-dataset-properties.htm) 
+associated with incoming and outgoing rasters&#8212;and user-specified parameters that control processing. 
+This chapter also serves as a reference for the semantics of the interaction.
+
+
+The basic model is quite straightforward:
+
+* ArcGIS ships with [built-in raster functions](http://desktop.arcgis.com/en/desktop/latest/manage-data/raster-and-images/apparent-reflectance-function.htm) 
+  that are capable of being [chained together](http://desktop.arcgis.com/en/desktop/latest/manage-data/raster-and-images/rasters-with-functions.htm) 
+  towards defining a complex image processing performed on the fly.
+* You want your Python object to participate in that processing pipeline. 
+* To that end, ArcGIS' own *Python Raster Function* serves as an adapter&#8212;behaving as a regular 
+  raster function on one end, and interfacing with our Python implementation on the other.
+* Each method you implement helps with a specific aspect of that interaction.
+   - **`name`**:
+     is a short, readable string identifying the class in a chain of raster function. 
+   - **`description`**: 
+     is a string containing a long explanation of what the raster function does.
+   - [**`getParameterInfo()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getparameterinfo): 
+     describes all raster and scalar inputs to the raster function.
+   - [**`getConfiguration()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getconfiguration): 
+     helps define attributes that configures how input rasters are read and the output raster constructed.
+   - [**`updateRasterInfo()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updaterasterinfo): 
+     enables you to define the location and dimensions of the output raster.
+   - [**`selectRasters()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#selectrasters): 
+     enables you to conditionally define the subset of input rasters that need to be read. 
+   - [**`updatePixels()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updatepixels): 
+     is the workhorse of the raster function responsible for delivering processed pixels 
+     given all scalar and raster inputs.
+   - [**`updateKeyMetadata()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updatekeymetadata): 
+     enables you to define new metadata attributes or override existing values associated with 
+     the output raster dataset.
+   - [**`isLicensed()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#islicensed): 
+     enables you to optionally define criteria that control whether execution proceeds
+     given product version and extension information.
+   
+In the following sections, we'll let's examine these methods in detail. 
+
+------
+
+Here are first few lines of the [Windchill](https://github.com/Esri/raster-functions/blob/master/functions/Windchill.py#L1-L10) 
+[Python module](https://docs.python.org/2/tutorial/modules.html).
 
 ```Python
-self.name = ""
-self.description = ""
+import numpy as np
 
-def getParameterInfo(self)
-def getConfiguration(self, **scalars)
-def updateRasterInfo(self, **kwargs)
-def selectRasters(self, tlc, shape, props)
-def updatePixels(self, tlc, shape, props, **pixelBlocks)
-def updateKeyMetadata(self, names, bandIndex, **keyMetadata)
+class Windchill():
+
+    def __init__(self):
+        self.name = "Wind Chill Function"
+        self.description = ("This function computes wind chill on the "
+                            "Fahrenheit scale given wind speed and air temperature.")
 ```
+
+[NumPy](http://www.numpy.org) is imported to enable the use of multidimensional arrays.
+The Windchill [class](https://docs.python.org/2/tutorial/classes.html) encapsulates the behavior and 
+state of our Python raster function. Unless you plan to house multiple raster functions in this one module, 
+we recommend that your class name match your module name.
+
+The [`__init__()` method](https://docs.python.org/2/reference/datamodel.html#object.__init__) allows
+us customize our function object (a specific instance of our Windchill class) as soon as it's created. 
+Here, we set the `name` and `description` attributes of the object using the 
+[self variable](https://freepythontips.wordpress.com/2013/08/07/the-self-variable-in-python-explained) 
+that represents a newly created instance.  
 
 
 ___
 # `.getParameterInfo()`
-This method provides information on each parameter to the raster function. 
+This method provides information on each input parameter expected by the raster function. 
 *This method must be defined* for the class to be recognized as a valid raster function.
 
 #### Arguments
@@ -72,7 +124,8 @@ These are the recognized attributes of a parameter:
 
     This attribute contains a tuple representing the set of allowed values for this parameter. 
     If specified, the property page shows a drop-down list pre-populated with these values. 
-    This attribute is applicable only to parameters where `dataType='string'`.
+    This attribute is applicable only to parameters where `dataType='string'`. 
+    Here's an [example](https://github.com/Esri/raster-functions/blob/master/functions/NDVI.py#L43).
 
 * ###### description
 
@@ -82,30 +135,31 @@ These are the recognized attributes of a parameter:
     displayed as a tooltip in the Python raster function's property page.
 
 
+Here's an example of the method as implemented in the 
+[Windchill](https://github.com/Esri/raster-functions/blob/master/functions/Windchill.py#L11-L30) raster function.
 
 ```Python
 def getParameterInfo(self):
     return [
         {
-            'name': 'raster',
+            'name': 'temperature',
             'dataType': 'raster',
             'value': None,
             'required': True,
-            'displayName': "Raster",
-            'description': "The primary multi-band input raster containing red and infrared bands."
+            'displayName': "Temperature Raster",
+            'description': "A single-band raster where pixel values represent ambient air temperature in Fahrenheit."
         },
         {
-            'name': 'method',
-            'dataType': 'string',
-            'value': 'Colormap',
-            'required': False,
-            'domain': ('Raw', 'Grayscale', 'Colormap'),
-            'displayName': "Output Image Type",
-            'description': "The type of output expected from this function. Specify Raw for scientific analysis. Pick Grayscale or Colomap for visualization."
+            'name': 'ws',
+            'dataType': 'raster',
+            'value': None,
+            'required': True,
+            'displayName': "Wind-speed Raster",
+            'description': "A single-band raster where pixel values represent wind speed measured in miles per hour."
         },
     ]
-```
 
+```
 
 ___
 
@@ -177,35 +231,25 @@ A dictionary describing the configuration. These are the recognized attributes:
     > `Optional`. `Boolean`. Default: `False`.
 
     Indicates whether NoData mask arrays associated with all *input* rasters are needed by this function for proper construction of output pixels and mask.
-    Set this attribute to `True` only if you need the mask of the input raster(s) in the `.updatePixels()` method--perhaps to help you compute output mask. 
+    Set this attribute to `True` only if you need the mask of the input raster(s) in the `.updatePixels()` method&#8212;perhaps to help you compute output mask. 
     For improved performance, input masks are **not** made available if this attribute is unspecified.
+
+The [Windchill](https://github.com/Esri/raster-functions/blob/master/functions/Windchill.py#L32-L37) 
+raster function implements this method like this:
 
 ```python
 def getConfiguration(self, **scalars):
     return {
-      'extractBands': (0, 2),            # we only need the first (red) and third (blue) band.
-      'compositeRasters': False,
-      'inheritProperties': 2 | 4 | 8,    # inherit everything but the pixel type (1)
-      'invalidateProperties': 2 | 4 | 8, # invalidate these aspects because we are modifying pixel values and updating key properties.
-      'padding': 0,                      # No padding needed. Return input pixel block as is. 
-      'inputMask': False                 # Don't need mask in .updatePixels. 
+      'inheritProperties': 4 | 8,               # inherit all but the pixel type and NoData from the input raster
+      'invalidateProperties': 2 | 4 | 8,        # invalidate statistics & histogram on the parent dataset because we modify pixel values. 
+      'inputMask': False                        # Don't need input raster mask in .updatePixels(). Simply use the inherited NoData. 
     }
 ```
-
 
 ___
 # `.updateRasterInfo()`
 This method, if defined, updates information that defines the output raster. It's invoked after `.getConfiguration()` 
 and each time the *dataset* containing the *python raster function* is initialized. 
-
-```Python
-def updateRasterInfo(self, **kwargs):
-    kwargs['output_info']['bandCount'] = 1      # output is a single band raster
-    kwargs['output_info']['statistics'] = ({'minimum': 0.0, 'maximum': 180}, )  # we know something about the stats of the outgoing HeatIndex raster. 
-    kwargs['output_info']['histogram'] = ()     # we know nothing about the histogram of the outgoing raster.
-    kwargs['output_info']['pixelType'] = 'f4'   # bit-depth of the outgoing HeatIndex raster based on user-specified parameters
-    return kwargs
-```
 
 #### Arguments
 
@@ -316,7 +360,7 @@ These are the properties associated with a raster information:
     
     When `resampling` is `False`, the `.updatePixels()` method receives pixel blocks of the input raster at the *native resolution* of the input
     (or at the resolution of any image pyramid closest to the request resolution). 
-    Each pixel block corresponding to the output raster that's delivered by `.updatePixels()`--still in native resolution--eventually 
+    Each pixel block corresponding to the output raster that's delivered by `.updatePixels()`still in native resolution&#8212;eventually 
     gets resampled by ArcGIS to match request resolution. 
    
     When `resampling` is `True`, the `.updatePixels()` method receives resampled pixel blocks of the input raster at *request resolution* and,
@@ -357,6 +401,17 @@ These are the properties associated with a raster information:
 A dictionary containing output raster info. 
 This method can update the values of the dictionary in `kwargs['output_info']` depending on the kind of operation in `.updatePixels()`
 
+Again, here's a snippet from the [Windchill](https://github.com/Esri/raster-functions/blob/master/functions/Windchill.py#L40-L46) 
+raster function.
+
+```Python
+def updateRasterInfo(self, **kwargs):
+    kwargs['output_info']['bandCount'] = 1      # output is a single band raster
+    kwargs['output_info']['statistics'] = ()    # we know nothing about the stats of the outgoing raster. 
+    kwargs['output_info']['histogram'] = ()     # we know nothing about the histogram of the outgoing raster.
+    kwargs['output_info']['pixelType'] = 'f4'   
+    return kwargs
+```
 
 ___
 # `.selectRasters()`
@@ -364,9 +419,18 @@ ___
 This method, if defined, enables the Python raster function to define a subset of input rasters from which pixels are read 
 before being fed into the `updatePixels` method. 
 
-This method is only invoked when more than one parameter of type `raster` is defined in `getParameterInfo()`. 
+Here's an example from the [*Select By Pixel Size*](https://github.com/Esri/raster-functions/blob/master/functions/SelectByPixelSize.py#L68-L73) 
+raster function:
 
-
+```Python
+def selectRasters(self, tlc, shape, props):
+    cellSize = props['cellSize']
+    v = 0.5 * (cellSize[0] + cellSize[1])
+    if v < self.threshold:
+        return ('r1',)
+    else: return ('r2',)
+```
+ 
 ___
 # `.updatePixels()`
 
@@ -392,7 +456,7 @@ The shape associated with the outgoing pixel block and mask must match this argu
 >`dictionary` 
 
 This argument contains properties that define the output raster from which 
-a pixel block--of dimension and location is defined by the `shape` and `tlc` arguments--is being requested.
+a pixel block&#8212;of dimension and location is defined by the `shape` and `tlc` arguments&#8212;is being requested.
 
 These are the available attributes in this dictionary:
 
@@ -419,7 +483,7 @@ Keyword argument containing pixels and mask associated with each input raster.
                             
 For a raster parameter with `dataType='raster'` and `name='x'`, `pixelBlocks['x_pixels']` and 
 `pixelBlocks['x_mask']` are numpy.ndarrays of pixel and mask values for that input raster. 
-For a parameter of type rasters where `dataType='rasters'`, these are tuples of ndarrays--one entry per raster.
+For a parameter of type rasters where `dataType='rasters'`, these are tuples of ndarrays&#8212;one entry per raster.
 
 The arrays are three-dimensional for multi-band rasters. 
 
@@ -434,6 +498,19 @@ The shape of both arrays must match the `shape` argument. The data type of the
 `output_pixels` array should be as indicated in `props['pixelType']`, and the data type 
 of `output_mask` should be `u1`.
 
+The `updatePixels` method from [Windchill](https://github.com/Esri/raster-functions/blob/master/functions/Windchill.py#L48-L55) 
+raster function looks like this.
+
+```Python
+def updatePixels(self, tlc, size, props, **pixelBlocks):
+    ws = np.array(pixelBlocks['ws_pixels'], dtype='f4', copy=False)
+    t = np.array(pixelBlocks['temperature_pixels'], dtype='f4', copy=False)
+
+    ws16 = np.power(ws, 0.16)
+    outBlock = 35.74 + (0.6215 * t) - (35.75 * ws16) + (0.4275 * t * ws16)
+    pixelBlocks['output_pixels'] = outBlock.astype(props['pixelType'], copy=False)
+    return pixelBlocks
+```
 
 ___
 # `.updateKeyMetadata()`
@@ -469,6 +546,20 @@ python raster function to invalidate or overwrite specific requests.
 ####Returns
 The updated keyMetadata dictionary.
 
+A raster simple example of this method appears, again, in the [Windchill](https://github.com/Esri/raster-functions/blob/master/functions/Windchill.py#L58-L66) 
+raster function.
+
+```Python
+def updateKeyMetadata(self, names, bandIndex, **keyMetadata):
+    if bandIndex == -1:
+        keyMetadata['datatype'] = 'Scientific'
+        keyMetadata['datatype'] = 'Windchill'
+    elif bandIndex == 0:
+        keyMetadata['wavelengthmin'] = None     # reset inapplicable band-specific key metadata 
+        keyMetadata['wavelengthmax'] = None
+        keyMetadata['bandname'] = 'Winchill'
+    return keyMetadata
+```
 
 ___
 # `.isLicensed()`
@@ -568,7 +659,7 @@ control additional licensing checks enforced by ArcGIS Python Raster Function:
     enumerated [here](http://resources.arcgis.com/en/help/main/10.2/index.html#//002z0000000z000000). 
 
     
-```python
+```Python
 def isLicensed(self, **productInfo): 
     major = productInfo.get('major', 0) 
     minor = productInfo.get('minor', 0.0) 
@@ -581,3 +672,4 @@ def isLicensed(self, **productInfo):
         'extension': 'Image'
     }
 ```
+
