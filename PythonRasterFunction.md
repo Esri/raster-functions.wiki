@@ -11,7 +11,7 @@ This chapter also serves as a reference for the semantics of the interaction.
 
 The basic model is quite straightforward:
 
-* ArcGIS ships with [built-in raster functions](http://desktop.arcgis.com/en/desktop/latest/manage-data/raster-and-images/apparent-reflectance-function.htm) 
+* ArcGIS ships with [built-in raster functions](http://desktop.arcgis.com/en/desktop/latest/manage-data/raster-and-images/what-are-the-functions-used-by-a-raster-or-mosaic-dataset.htm) 
   that are capable of being [chained together](http://desktop.arcgis.com/en/desktop/latest/manage-data/raster-and-images/rasters-with-functions.htm) 
   towards defining a complex image processing performed on the fly.
 * You want your Python object to participate in that processing pipeline. 
