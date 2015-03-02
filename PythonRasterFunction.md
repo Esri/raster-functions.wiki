@@ -18,25 +18,23 @@ The basic model is quite straightforward:
 * To that end, ArcGIS' own *Python Raster Function* serves as an adapter&#8212;behaving as a regular 
   raster function on one end, and interfacing with our Python implementation on the other.
 * Each method you implement helps with a specific aspect of that interaction.
-   - **`name`**:
-     is a short, readable string identifying the class in a chain of raster function. 
-   - **`description`**: 
-     is a string containing a long explanation of what the raster function does.
-   - [**`getParameterInfo()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getparameterinfo): 
+   - **`name`** is a short, readable string identifying the class in a chain of raster function. 
+   - **`description`** is a string containing a long explanation of what the raster function does.
+   - [**`getParameterInfo()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getparameterinfo)
      describes all raster and scalar inputs to the raster function.
-   - [**`getConfiguration()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getconfiguration): 
+   - [**`getConfiguration()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getconfiguration)
      helps define attributes that configures how input rasters are read and the output raster constructed.
-   - [**`updateRasterInfo()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updaterasterinfo): 
+   - [**`updateRasterInfo()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updaterasterinfo)
      enables you to define the location and dimensions of the output raster.
-   - [**`selectRasters()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#selectrasters): 
+   - [**`selectRasters()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#selectrasters)
      enables you to conditionally define the subset of input rasters that need to be read. 
-   - [**`updatePixels()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updatepixels): 
+   - [**`updatePixels()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updatepixels)
      is the workhorse of the raster function responsible for delivering processed pixels 
      given all scalar and raster inputs.
-   - [**`updateKeyMetadata()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updatekeymetadata): 
+   - [**`updateKeyMetadata()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#updatekeymetadata)
      enables you to define new metadata attributes or override existing values associated with 
      the output raster dataset.
-   - [**`isLicensed()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#islicensed): 
+   - [**`isLicensed()`**](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#islicensed)
      enables you to optionally define criteria that control whether execution proceeds
      given product version and extension information.
    
