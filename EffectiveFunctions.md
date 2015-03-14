@@ -238,5 +238,5 @@ all of your code must reside in the cython file.
 1. Download Cython from https://pypi.python.org/pypi/Cython.  
 2. Extract the files to a location on your computer.
 3. Open the command prompt window and navigate to the location of the extracted files.
-4. Run the following command: <path to python.exe> python python setup.py install.
+4. Run the following command: <path to python.exe> setup.py install.
 
