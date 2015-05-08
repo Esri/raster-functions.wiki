@@ -11,8 +11,7 @@ Key metadata is the set of well-defined properties of an object.
 
     >`String` 
 
-    Defines the type of the data source associated with the raster. 
-    These are the recognized values:
+    Type of the data source associated with the raster. These are the recognized values:
 
     * `Generic`
     * `Elevation`
@@ -26,7 +25,89 @@ Key metadata is the set of well-defined properties of an object.
     * `Vector-Direction`
     * `Vector-MagDir`
 
+* ##### Variable
+
+    >`String`
+
+    The name of the phenomenon being measured by pixel values of the raster. 
+    This key property is most likely to be available when `DataType` is `Scientific`. 
+    Here are some possible values:
+
+    * `Temperature`
+    * `Pressure`
+    * `Speed`
+    * `Elevation`
+
+* ##### Dimensions
+
+    >`String`
+
+    Names of non-spatial dimensions associated with the raster dataset as a semicolon-delimited string (for example: "StdZ;StdTime").
+    This property is most likely available when `DataType` is `Scientific`.
+    The pixels in a raster typically represent measurements associated with a phenomenon (defined by `Variable`) 
+    across a geographical region (defined by the extents of the raster) at a particular 'location' in
+    a high-dimensional space. Each of those dimensions is also likely available as property of the raster and contains
+    the value associated with the obervation. 
+
+* ##### Unit
+
+    >`String`
+
+    The unit of measure associated with the pixel values in the raster dataset.
    
+
+    * `esriInches`
+    * `esriPoints`
+    * `esriFeet`
+    * `esriYards`
+    * `esriMiles`
+    * `esriNauticalMiles`
+    * `esriMillimeters`
+    * `esriCentimeters`
+    * `esriMeters`
+    * `esriKilometers`
+    * `esriDecimalDegrees`
+    * `esriDecimeters`
+
+    * `esriCelsius`
+    * `esriFahrenheit`
+    * `esriKelvin`
+
+    * `esriMetersPerSecond`
+    * `esriKilometersPerHour`
+    * `esriKnots`
+    * `esriFeetPerSecond`
+    * `esriMilesPerHour`
+
+    Also, the scientific raster type sets the following:
+    * `Meters`
+    * `Pascals`
+    * `ISO8601`: for UTC time
+
+* ##### StdZ, StdZ_Max
+
+    >`Float`
+
+    TODO
+
+* ##### StdTime, StdTime_Max
+
+    >`DATE`
+
+    TODO
+
+* ##### StdPressure, StdPressure_Max
+
+    >`Float`
+
+    TODO
+
+* ##### StdTemperature, StdTemperature_Max
+
+    >`Float`
+
+    TODO
+
 * ##### AcquisitionDate
 
     >`DATE`
@@ -87,42 +168,6 @@ Key metadata is the set of well-defined properties of an object.
 
     TODO
 
-* ##### Variable
-
-    >`String`
-
-    TODO
-
-* ##### Dimensions
-
-    >`String`
-
-    TODO
-
-* ##### StdZ, StdZ_Max
-
-    >`Float`
-
-    TODO
-
-* ##### StdTime, StdTime_Max
-
-    >`DATE`
-
-    TODO
-
-* ##### StdPressure, StdPressure_Max
-
-    >`Float`
-
-    TODO
-
-* ##### StdTemperature, StdTemperature_Max
-
-    >`Float`
-
-    TODO
-
 * ##### Segmented
 
     >`Boolean`
@@ -144,12 +189,6 @@ Key metadata is the set of well-defined properties of an object.
 * ##### PerspectiveZ
 
     >`Float`
-
-    TODO
-
-* ##### Unit
-
-    >`String`
 
     TODO
 
