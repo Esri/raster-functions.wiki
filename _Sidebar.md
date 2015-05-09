@@ -21,7 +21,7 @@
   * [[Handling NoData|EffectiveFunctions#nodata]]
   * [[Key Metadata|KeyMetadata#key-metadata]]
   * [[Aggregation and Grouping|KeyMetadata#aggregation-and-grouping]]
-  * [[Using Cython|KeyMetadata#cython]]
+  * [[Using Cython|KeyMetadata#using-cython]]
   * [[Debugging|KeyMetadata#debugging]]
   * [[Deployment|KeyMetadata#deployment]]
 
