@@ -57,7 +57,7 @@ The following key properties are applicable to a raster dataset.
 
     The unit of measure associated with the pixel values in the raster dataset.
    
-
+   **Distance:**
     * `esriInches`
     * `esriPoints`
     * `esriFeet`
@@ -66,25 +66,28 @@ The following key properties are applicable to a raster dataset.
     * `esriNauticalMiles`
     * `esriMillimeters`
     * `esriCentimeters`
-    * `esriMeters`
+    * `esriMeters` or `Meters`
     * `esriKilometers`
     * `esriDecimalDegrees`
     * `esriDecimeters`
 
+  **Temperature:**
     * `esriCelsius`
     * `esriFahrenheit`
     * `esriKelvin`
-
+    
+  **Speed:**
     * `esriMetersPerSecond`
     * `esriKilometersPerHour`
     * `esriKnots`
     * `esriFeetPerSecond`
     * `esriMilesPerHour`
 
-    Also, the scientific raster type sets the following:
-    * `Meters`
-    * `Pascals`
+  **Time:**
     * `ISO8601` (UTC time)
+
+  **Pressure:**
+    * `Pascals`
 
 * ##### StdZ, StdZ_Max
 
@@ -131,27 +134,21 @@ The following key properties are applicable to a raster dataset.
 
     The estimated percentage (0&ndash;100) of area within a raster covered by clouds.
 
-* ##### SensorName
-
-    >`String`
-
-    TODO
-
-* ##### ProductName
-
-    >`String`
-
-    TODO
-
-* ##### SunAzimuth, SunElevation, SensorAzimuth, SensorElevation
+* ##### SunAzimuth, SunElevation, SensorAzimuth, SensorElevation, OffNadir
 
     >`Float`
 
     TODO
 
-* ##### OffNadir
+* ##### PerspectiveX, PerspectiveY, PerspectiveZ
 
     >`Float`
+
+    TODO
+
+* ##### SensorName, ProductName
+
+    >`String`
 
     TODO
 
@@ -164,12 +161,6 @@ The following key properties are applicable to a raster dataset.
 * ##### Segmented
 
     >`Boolean`
-
-    TODO
-
-* ##### PerspectiveX, PerspectiveY, PerspectiveZ
-
-    >`Float`
 
     TODO
 
@@ -188,11 +179,17 @@ The following key properties are applicable to a raster dataset.
 
     >`String`
 
-    TODO
+    The friendly-name associated with the raster band.
 
 * ##### WavelengthMin, WavelengthMax
 
-    >`String`
+    >`Float`
+
+    TODO
+
+* ##### SourceBandIndex
+
+    >`Integer`
 
     TODO
 
@@ -211,12 +208,6 @@ The following key properties are applicable to a raster dataset.
 * ##### ReflectanceGain, ReflectanceBias
 
     >`Float`
-
-    TODO
-
-* ##### SourceBandIndex
-
-    >`Integer`
 
     TODO
 
