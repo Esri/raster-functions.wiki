@@ -7,6 +7,8 @@ Key metadata is the set of well-defined properties of an object.
 
 #### Raster Dataset 
 
+The following key properties are applicable to a raster dataset. 
+
 * ##### DataType
 
     >`String` 
@@ -42,7 +44,7 @@ Key metadata is the set of well-defined properties of an object.
 
     >`String`
 
-    Names of non-spatial dimensions associated with the raster dataset as a semicolon-delimited string (for example: "StdZ;StdTime").
+    Names of non-spatial dimensions associated with the raster dataset as a semicolon-delimited string (for example: `StdZ;StdTime`).
     This property is most likely available when `DataType` is `Scientific`.
     The pixels in a raster typically represent measurements associated with a phenomenon (defined by `Variable`) 
     across a geographical region (defined by the extents of the raster) at a particular 'location' in
@@ -82,43 +84,52 @@ Key metadata is the set of well-defined properties of an object.
     Also, the scientific raster type sets the following:
     * `Meters`
     * `Pascals`
-    * `ISO8601`: for UTC time
+    * `ISO8601` (UTC time)
 
 * ##### StdZ, StdZ_Max
 
     >`Float`
 
-    TODO
+    The value of the vertical dimension standardized to meters above sea-level. 
+    The `*_Max` dimension value is available when the phenomenon represented by the raster applies to an interval (a range of values) 
+    along the corresponding dimension. 
 
 * ##### StdTime, StdTime_Max
 
     >`DATE`
 
-    TODO
+    The value of the time dimension standardized to UTC and stored as an 8-byte double encoded as variant/OLE time representing days since/before December 30, 1899. 
+    The `*_Max` dimension value is available when the phenomenon represented by the raster applies to an interval (a range of values) 
+    along the corresponding dimension. 
 
 * ##### StdPressure, StdPressure_Max
 
     >`Float`
 
-    TODO
+    The value of the pressure dimension standardized to Pascals. 
+    The `*_Max` dimension value is available when the phenomenon represented by the raster applies to an interval (a range of values) 
+    along the corresponding dimension. 
 
 * ##### StdTemperature, StdTemperature_Max
 
     >`Float`
 
-    TODO
+    The value of the pressure dimension standardized to Kelvin. 
+    The `*_Max` dimension value is available when the phenomenon represented by the raster applies to an interval (a range of values) 
+    along the corresponding dimension. 
 
 * ##### AcquisitionDate
 
     >`DATE`
 
-    TODO
+    The date and time of scene's acquisition standardized to UTC and stored as an 8-byte double encoded as variant/OLE time representing days since/before December 30, 1899.
+    This property is more likely to be available on a raster that represents a aerial or satellite image. 
 
 * ##### CloudCover
 
     >`Float`
 
-    TODO
+    The estimated percentage (0&ndash;100) of area within a raster covered by clouds.
 
 * ##### SensorName
 
@@ -132,25 +143,7 @@ Key metadata is the set of well-defined properties of an object.
 
     TODO
 
-* ##### SunAzimuth
-
-    >`Float`
-
-    TODO
-
-* ##### SunElevation
-
-    >`Float`
-
-    TODO
-
-* ##### SensorAzimuth
-
-    >`Float`
-
-    TODO
-
-* ##### SensorElevation
+* ##### SunAzimuth, SunElevation, SensorAzimuth, SensorElevation
 
     >`Float`
 
@@ -174,19 +167,7 @@ Key metadata is the set of well-defined properties of an object.
 
     TODO
 
-* ##### PerspectiveX
-
-    >`Float`
-
-    TODO
-
-* ##### PerspectiveY
-
-    >`Float`
-
-    TODO
-
-* ##### PerspectiveZ
+* ##### PerspectiveX, PerspectiveY, PerspectiveZ
 
     >`Float`
 
@@ -221,13 +202,13 @@ Key metadata is the set of well-defined properties of an object.
 
     TODO
 
-* ##### RadianceGain
+* ##### RadianceGain, RadianceBias
 
     >`Float`
 
     TODO
 
-* ##### RadianceBias
+* ##### ReflectanceGain, ReflectanceBias
 
     >`Float`
 
@@ -239,30 +220,11 @@ Key metadata is the set of well-defined properties of an object.
 
     TODO
 
-* ##### ReflectanceGain
+* ##### ThermalConstant_K1, ThermalConstant_K2
 
     >`Float`
 
     TODO
-
-* ##### ReflectanceBias
-
-    >`Float`
-
-    TODO
-
-* ##### ThermalConstant_K1
-
-    >`Float`
-
-    TODO
-
-* ##### ThermalConstant_K2
-
-    > `Float`
-    
-    TODO
-
 
 # Using Cython
 
