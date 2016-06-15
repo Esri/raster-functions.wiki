@@ -22,7 +22,7 @@
   * [[Key Metadata|KeyMetadata#key-metadata]]
   * [[Aggregation and Grouping|KeyMetadata#aggregation-and-grouping]]
   * [[Using Cython|KeyMetadata#using-cython]]
-  * [[Debugging|Debugging Python Raster Functions]]
+  * [[Debugging|Debugging]]
   * [[Deployment|KeyMetadata#deployment]]
 
  
