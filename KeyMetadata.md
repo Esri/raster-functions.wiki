@@ -138,7 +138,11 @@ The following key properties are applicable to a raster dataset.
 
     >`Float`
 
-    TODO
+     SunAzimuth: Position of the sun form the center of the scene relative to North.
+     SunElevation: Elevation of the sun relative to the center of the image.
+     SensorAzimuth: Position of the sensor relative to the center of the image. 
+     SensorElevation: Height of the sensor relative to the center of the image.
+     OffNadir: Distance of satellite from Nadir.
 
 * ##### PerspectiveX, PerspectiveY, PerspectiveZ
 
