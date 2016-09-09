@@ -23,6 +23,6 @@
   * [[Aggregation and Grouping|KeyMetadata#aggregation-and-grouping]]
   * [[Using Cython|Using Cython#using-cython]]
   * [[Debugging|Debugging]]
-  * [[Deployment|KeyMetadata#deployment]]
+  * [[Deployment|Deployment#deployment]]
 
  
