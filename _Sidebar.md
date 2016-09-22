@@ -20,7 +20,7 @@
   * [[Performance Considerations|EffectiveFunctions#performance-considerations]]
   * [[Handling NoData|EffectiveFunctions#nodata]]
   * [[Key Metadata|KeyMetadata#key-metadata]]
-  * [[Aggregation and Grouping|KeyMetadata#aggregation-and-grouping]]
+  * [[Aggregation and Grouping|Aggregation and Grouping#aggregation-and-grouping]]
   * [[Using Cython|Using Cython#using-cython]]
   * [[Debugging|Debugging]]
   * [[Deployment|Deployment#deployment]]
