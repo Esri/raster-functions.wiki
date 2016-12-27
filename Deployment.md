@@ -26,6 +26,7 @@ This second method is recommended over relative paths since it will work for bot
 ### ArcGIS Pro
 
 Distributing Python raster functions to other ArcGIS Pro users requires that they install any 3rd party Python libraries used by that particular function.  Make sure you install the library associated with the proper python version.  For ArcGIS Pro the Python version is 3.4. 
+
 If you are referencing a Python raster function from a raster function template (.rft), you need to ensure that the Python file is being referenced using the well the ‘well known home folder’.  This requires the developer to reference Python scripts using the following syntax in the associated rft:
 
 [functions]Custom\custom1\script.py 
