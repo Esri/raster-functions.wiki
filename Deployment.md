@@ -23,8 +23,8 @@ Do not install your custom functions into the system folder within the “well-k
 \Program Files(x86)\ArcGIS\Desktop10.5\Resources\Raster\Functions\Custom\custom1
 This second method is recommended over relative paths since it will work for both ArcGIS Server and Pro deployment as well.
 
-
 ### ArcGIS Pro
+
 Distributing Python raster functions to other ArcGIS Pro users requires that they install any 3rd party Python libraries used by that particular function.  Make sure you install the library associated with the proper python version.  For ArcGIS Pro the Python version is 3.4. 
 If you are referencing a Python raster function from a raster function template (.rft), you need to ensure that the Python file is being referenced using the well the ‘well known home folder’.  This requires the developer to reference Python scripts using the following syntax in the associated rft:
 
@@ -45,6 +45,7 @@ If you use the following folder structure
 
 The Custom category of the Raster Functions pane will look like this:
 
+![pro pane](https://www.dropbox.com/s/8nmgvz3lh9vb8pw/rasterpane.png?dl=0)
 
 Custom function folders will be denoted with [ ] square brackets in the function pane. These folders are not editable in the Pro application. They are only manageable through windows explorer. If changes are made to these folders, you will need to restart Pro in order to refresh the function pane.   
 
