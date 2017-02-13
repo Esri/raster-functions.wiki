@@ -21,14 +21,14 @@ Relative paths do not work when raster function template pointing to a python fi
 2. Reference python scripts using the ‘well known home folder’.  This requires the developer to reference Python scripts using the following syntax in the associated rft:
 [functions]Custom\custom1\script.py 
 
-As a user you will need to place the Python script associated with the template and place it into the “well-known home folder” in your ArcGIS desktop install location.  When a user opens uses the rft, the software will automatically look in this location for the associated Python script. The “well-known home folder” is located at:
+As a user, you will need to copy the Python script and the associated rft and place them into the “well-known home folder” in your ArcGIS Desktop install location.  When a user opens the rft, the software will automatically look in this location for the associated Python script. The “well-known home folder” is located at:
 
 \Program Files(x86)\ArcGIS\Desktop10.5\Resources\Raster\Functions
 
 Do not install your custom functions into the system folder within the “well-known home folder”. This is reserved for system functions. You will need to create a sibling folder. For example: 
 
 \Program Files(x86)\ArcGIS\Desktop10.5\Resources\Raster\Functions\Custom\custom1
-This second method is recommended over relative paths since it will work for both ArcGIS Server and Pro deployment as well.
+This second method is recommended in lieu of using relative paths since it will work for both ArcGIS Server and Pro deployment as well.
 
 ### ArcGIS Pro
 
