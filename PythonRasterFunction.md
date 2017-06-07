@@ -486,6 +486,7 @@ For a parameter of type rasters where `dataType='rasters'`, these are tuples of 
 The arrays are three-dimensional for multi-band rasters. 
 
 #### Note
+* The Python raster function assumes all arrays are c-contiguous. Non-c-contiguous arrays are not supported at this time. 
 * The `pixelBlocks` dictionary does *not* contain any *scalars* parameters. 
 Those are only available in `.getConfiguration()` or `.updateRasterInfo()`.
 
