@@ -6,7 +6,7 @@ Python Raster functions can be debugged using several methods. Here are a few me
 
 This method is applicable only if you have Visual Studio installed on your machine. We used Visual Studio 2013 and the following instructions may vary slightly depending on which version of Visual Studio you are using.
 
-You can download Python Tools for Visual Studio from [here](https://microsoft.github.io/PTVS/). Once you have installed PTVS, navigate to the following [link](https://github.com/Microsoft/PTVS/wiki/Symbols-for-Python-mixed-mode-debugging). Download the symbols and follow the steps outlined in the document to register the symbols in Visual Studio. If you are using ArcGIS 10.4/10.5, the Python version is 2.7.10.  If you are using ArcGIS Pro, the Python version is 3.5.1.
+You can download Python Tools for Visual Studio from [here](https://microsoft.github.io/PTVS/). Once you have installed PTVS, navigate to the following [link](https://github.com/Microsoft/PTVS/wiki/Symbols-for-Python-mixed-mode-debugging). Download the symbols and follow the steps outlined in the document to register the symbols in Visual Studio. If you are using ArcGIS 10.4/10.5, the Python version is 2.7.10.  If you are using ArcGIS Pro, the Python version is 3.5.1. The symbols can be installed to a new Python environment other than the one embedded in ArcGIS. 
 
 Steps to debug Python Raster Functions:
 
