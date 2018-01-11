@@ -243,6 +243,25 @@ def getConfiguration(self, **scalars):
       'inputMask': False                        # Don't need input raster mask in .updatePixels(). Simply use the inherited NoData. 
     }
 ```
+* ###### resamplingType (new at 10.6 and Pro 2.1)
+ 
+     > `Optional`. `Integer`. Default: `0`.
+  
+    Integer value that represents which resampling method to apply to the output pixel blocks.  The list of available resampling methods and an associated integer values are as follows: 
+
+    |Value|Description|
+    |:---|:---|
+    |`0`|Nearest Neighbor
+    |`1`|Bilinear Interpolation
+    |`2`|Cubic Convolution 
+    |`3`|Majority
+    |`4`|Bilinear Interpolation Plus 
+    |`5`|Bilinear Gaussian Blur
+    |`6`|Bilinear Gaussian Blur Plus
+    |`7`|Average 
+    |`8`|Minimum
+    |`9`|Maximum 
+    |`10`|Vector Average
 
 ___
 # `.updateRasterInfo()`
