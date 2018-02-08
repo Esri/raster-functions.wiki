@@ -393,7 +393,7 @@ These are the properties associated with a raster information:
     
     Tuple where each entry is an array of histogram values of a band.
 
-###### histogramX
+* ###### histogramX
     > `Tuple(<bandCount> x Dictionary)`
     
     Tuple of values. Each tuple is a dictionary contains the min(float), max (float) and size(int).
