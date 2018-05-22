@@ -69,3 +69,5 @@ installdir\Program Files\ArcGIS\Server\Resources\Raster\Functions
 Do not install your custom functions into the system folder within the “well-known home folder”. This is reserved for system functions. You will need to create a sibling folder. For example: 
 
 installdir\Program Files\ArcGIS\Server\Resources\Raster\Functions\MyCustomFunctions
+
+### Raster Analytics
