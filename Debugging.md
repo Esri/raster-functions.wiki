@@ -53,4 +53,32 @@ Python raster functions can be traced using any Python IDE along with Debug View
 
 7.	At this point Debug View should start retuning outputs from ArcGIS.  It will return quite a bit of information so you will likely need to use filtering (Edit > Filter/Highlight).  Use the filter to find the variables that you set up in step 4.
 
+#### Debugging with Pickle Files
 
+Python pickle (.p) files can be used as an effective method of capturing and exporting the values in your pixel blocks as numpy arrays that can be explored outside of the Python Raster Function. These *pickles* can then be read into a script outside of the raster function so that algorithms can be developed against a pixel block. This method can be particularly helpful when first developing or prototyping a Python Raster Function.
+
+To export a pixel block as a pickle, you can use the following code within the **updatePixels** function:
+
+        import pickle
+        import uuid
+        import datatime
+
+        debug_logs_directory = r'C:\raster-functions\pickles'
+
+        fname = 'prf_' + uuid.uuid4().hex + '_{:%Y_%b_%d_%H_%M_%S}.txt'.format(datetime.datetime.now())
+        filename = os.path.join(debug_logs_directory, fname)
+
+        pix_blocks = pixelBlocks['rasters_pixels']
+        pix_array = np.asarray(pix_blocks)
+
+        pickle.dump(pix_array, open(filename,"wb"))
+
+To explore this *pickle* outside of the raster function, you can write a script that reads in this pickle file. The *pickle* can be loaded as follows:
+
+        import pickle
+        import os
+
+        pickle_file = os.path.join(path, filename)
+        pix_array = pickle.load(open(pickle_file,"rb"))
+
+From here, you can work with the exported pixel block and prototype the algorithm that you plan to deploy as a Python Raster Function.
