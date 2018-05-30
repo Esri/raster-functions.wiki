@@ -71,3 +71,7 @@ Do not install your custom functions into the system folder within the “well-k
 installdir\Program Files\ArcGIS\Server\Resources\Raster\Functions\MyCustomFunctions
 
 ### Raster Analytics
+
+[Raster analytics](https://blogs.esri.com/esri/arcgis/2017/06/28/propel-productivity-to-the-next-level-with-raster-analytics/) is a flexible raster processing, storage, and sharing system that employs distributed computing and storage technology. It can be used to distribute the processing performed by custom Python Raster Functions across multiple servers. In order for the Python Raster Function to be used with raster analytics, the python file (.py) and Raster Function Template (.rft) must be accessible to every machine in the RA cluster. This is can be achieved by maintaining the python file and RFT in a shared folder that is visible to each machine in the RA cluster.
+
+You can run your custom Ptyhon Raster Function through raster analytics following the same instructions that you would use to run the [*Slope* function](http://pro.arcgis.com/en/pro-app/help/data/imagery/raster-analysis-with-portal.htm) through raster anlytics. The key here is that raster analytics run when the *Output Layer Type* is set to [**Web Image Layer**](http://pro.arcgis.com/en/pro-app/help/sharing/overview/web-image-layer.htm) before applying the raster function in ArcGIS Pro. 
