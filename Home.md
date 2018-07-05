@@ -99,7 +99,7 @@ A change in the copied function chain will not reflect this static copy.
 This can be useful when creating many similar Local functions where there is a slight change in the function chains.
 
 
-#Raster Function Templates
+# Raster Function Templates
 
 Raster function templates can be use to store and share a function chains.  
 These function templates can be applied  to a mosaic datasets, rasters and image services. 
