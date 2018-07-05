@@ -54,6 +54,14 @@ to a script and the function dialog will be populated.
 
 # Using a Custom Function
 
+## ArcGIS Pro
+
+Add Python raster function to the **Raster Functions Pane** by selecting the the **options** button on the top right-hand corner of the functions pane then selecting **Open Python Raster Function**
+
+![Python Raster Function: Multiple Rasters](https://github.com/Esri/raster-functions/wiki/images/add_prf_pro.png "Python Raster Function: Multiple Rasters")  
+
+## ArcMap
+
 Insert custom functions into a function chain by right clicking on an existing function or raster in the function dialog. 
 The Python Raster Function dialog has three components; the input Python module, the class name and the input parameters. 
 
