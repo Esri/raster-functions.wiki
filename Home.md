@@ -56,7 +56,7 @@ to a script and the function dialog will be populated.
 
 ## ArcGIS Pro
 
-Add Python raster function to the **Raster Functions Pane** by selecting the the **options** button on the top right-hand corner of the functions pane then selecting **Open Python Raster Function**
+Add Python raster function to the **Raster Functions Pane** by selecting the the **options** button on the top right-hand corner of the functions pane then selecting **Open Python Raster Function**.
 
 ![Add python function pro](https://github.com/Esri/raster-functions/wiki/images/add_prf_pro.png)
 
