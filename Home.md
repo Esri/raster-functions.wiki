@@ -58,7 +58,39 @@ to a script and the function dialog will be populated.
 
 Add Python raster function to the **Raster Functions Pane** by selecting the the **options** button on the top right-hand corner of the functions pane then selecting **Open Python Raster Function**
 
-![Python Raster Function: Multiple Rasters](https://github.com/Esri/raster-functions/wiki/images/add_prf_pro.png "Python Raster Function: Multiple Rasters")  
+![Add python function pro](https://github.com/Esri/raster-functions/wiki/images/add_prf_pro.png)
+
+You can also add a Python raster function to a raster function template by selecting the **Insert Python Raster Function** button on the editor toolbar. 
+
+![python raster function from editor](https://github.com/Esri/raster-functions/wiki/images/add_prf_editor_pro.png)
+
+### Choose a Class
+
+When the Open Python Raster Function dialog opens, browse to the python script containing your Python Raster Function.  Choose the class that you would like to use.  A Python file can contain more than one Python function. If this is the case, the **Class Name** drop-down will contain more than one item.  If your Python script contains only one function, it will chosen by default. Click **ok** to add the Python Raster Function. 
+
+![open python raster function](https://github.com/Esri/raster-functions/wiki/images/open_prf_pro.png)
+
+### Saving Python Raster Functions
+
+If you are adding the function via the function pane it will open the function and prompt you to save it as a template. Click the **Save as** button. Give the template a name and choose which category and sub-category you would like to save it to. Custom functions can only be saved to the **custom** or **project** categories.  The **system** category is reserved for function that are installed with the software. When saving a function to the **project** category, the function will be save within the project. When you share the project the function will be shared with it. However, the Python file does not get saved in the project. You will need to share the python file with whoever you are sharing the project with. Saving the function to the custom category will only make the function available on the machine it was created on.  It will not be shared with the project. 
+
+If you are adding a Python raster function from the template editor, it will automatically add it as a first class item in your model.  It can be use like any other function at this point.   
+
+### Function Parameters
+
+The parameters are defined in the Python script and you can change the values of each parameter here. 
+For example, a function may have default values that are associated with a specific sensor, such as Landsat 8. 
+If you wanted to apply these functions to Landsat 7, you would have to change the red and near infrared bands 
+because Landsat 8 has a blue band that wasn’t available on earlier sensors.
+There are 5 possible data types that can be used as parameters; numeric, string, raster, rasters and boolean. 
+Domains can be created for parameters in order to limit the list of input values that a user can chose from. 
+In this case when clicking on the value a drop down menu will appear. For more information on the method 
+that controls input parameters go to the [getParameterInfo()](https://github.com/Esri/raster-functions/wiki/PythonRasterFunction#getparameterinfo) 
+section of the help document.
+
+Pro will automatically generate each parameter depending on how it was defined in the Python script.  The following is an example of what each parameter will look like in the Pro function UI.  
+
+![pro function UI](![open python raster function](https://github.com/Esri/raster-functions/wiki/images/pro_fx_parameters.png)) 
 
 ## ArcMap
 
