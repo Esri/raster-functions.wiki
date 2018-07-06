@@ -90,7 +90,7 @@ section of the help document.
 
 Pro will automatically generate each parameter depending on how it was defined in the Python script.  The following is an example of what each parameter will look like in the Pro function UI.  
 
-![pro function UI](![open python raster function](https://github.com/Esri/raster-functions/wiki/images/pro_fx_parameters.png)) 
+![pro parameters](https://github.com/Esri/raster-functions/wiki/images/pro_fx_parameters.png)
 
 ## ArcMap
 
