@@ -53,7 +53,7 @@ If you use the following folder structure
 
 The Custom category of the Raster Functions pane will look like this:
 
-
+![pro pane](https://github.com/Esri/raster-functions/wiki/images/rasterpane.png))
 
 Custom function folders will be denoted with [ ] square brackets in the function pane. These folders are not editable in the Pro application. They are only manageable through windows explorer. If changes are made to these folders, you will need to restart Pro in order to refresh the function pane.   
 
