@@ -3,3 +3,5 @@ When working with multidimensional or similarly structured data, each raster or 
 In this scenario, mosaic dataset items need to be grouped logically, using group and tag fields, before they are passed into the template. Raster function templates applied to mosaic datasets need to work with minimal interaction. If your data is not grouped or tagged, you will need to define inputs to the template every time it is applied. Grouping and tagging is useful when working with multidimensional mosaic datasets.
 
 To use items from a mosaic dataset in a raster function template, you'll set up the template first, attach that template to the mosaic dataset, and select the mosaic dataset items to use as inputs to the template. Once the mosaic dataset is added as a layer to a map, you can select the template to visualize your data.
+
+## Set up the raster function template to use individual items from a mosaic dataset
