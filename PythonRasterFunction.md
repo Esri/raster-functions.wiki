@@ -434,7 +434,7 @@ def updateRasterInfo(self, **kwargs):
     kwargs['output_info']['pixelType'] = 'f4'   
     return kwargs
 ```
-If you have a list of raster (e.g. mosaic dataset) that has different spatial extents as input and you want the output to have union extent of the inputs, you need to add this snippet to `.updateRasterInfo()`.
+If you have a list of rasters (e.g. mosaic dataset) that has different spatial extents as input and you want the output to have union extent of the inputs, you need to add this snippet to `.updateRasterInfo()`.
 ```Python
 def updateRasterInfo(self, **kwargs):
 
