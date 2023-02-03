@@ -434,7 +434,56 @@ def updateRasterInfo(self, **kwargs):
     kwargs['output_info']['pixelType'] = 'f4'   
     return kwargs
 ```
+If you have a list of raster (e.g. mosaic dataset) that has different spatial extents as input and you want the output to have union extent of the inputs, you need to add this snippet to `.updateRasterInfo()`.
+```Python
+def updateRasterInfo(self, **kwargs):
 
+    polygon = None
+    if 'rasters_info' in kwargs:
+        rasters_info = kwargs['rasters_info']
+        nRasters = len(rasters_info)
+        i = 0
+        while i < nRasters:
+            raster_info = rasters_info[i]
+            i = i+1
+            e = raster_info['extent']
+            xMin = e[0]
+            yMin = e[1]
+            xMax = e[2]
+            yMax = e[3]
+
+            # Create a polygon geometry
+            array = arcpy.Array([arcpy.Point(xMin, yMin),
+                 arcpy.Point(xMin, yMax),
+                 arcpy.Point(xMax, yMax),
+                 arcpy.Point(xMax, yMin)])
+
+            srs_in = arcpy.SpatialReference(raster_info['spatialReference'])
+            e = arcpy.Polygon(array, spatial_reference = srs_in)
+            e = e.projectAs(arcpy.SpatialReference(kwargs['output_info']['spatialReference']))
+            projected_cords = (e.extent.XMin, e.extent.YMin, e.extent.XMax, e.extent.YMax)
+            if polygon is not None:
+                polygon = e | polygon
+            else:
+                polygon = e
+
+
+    if polygon is not None:
+        xMin = polygon.extent.XMin
+        yMin = polygon.extent.YMin
+        xMax = polygon.extent.XMax
+        yMax = polygon.extent.YMax
+
+        dx = kwargs['output_info']['cellSize'][0]
+        dy = kwargs['output_info']['cellSize'][1]
+
+        nCols = int((xMax - xMin) / dx + 0.5);
+        nRows = int((yMax - yMin) / dy + 0.5);
+        yMin =  yMax - (nRows * dy)
+        xMax = xMin + (nCols * dx)
+        kwargs['output_info']['extent'] = (xMin, yMin, xMax, yMax)
+        kwargs['output_info']['nativeExtent'] = (xMin, yMin, xMax, yMax)
+```
 ___
 # `.selectRasters()`
 
