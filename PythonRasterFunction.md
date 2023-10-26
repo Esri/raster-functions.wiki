@@ -224,6 +224,26 @@ A dictionary describing the configuration. These are the recognized attributes:
 
   The number of extra pixels needed on each side of input pixel blocks.
 
+* ###### CropSizeFixed
+
+  > `Optional`. `Integer`. Default: `1`.
+
+  CropSizeFixed is a boolean value parameter (1 or 0) in the emd file, representing whether the size of tile cropped around the feature is fixed or not.
+  |Value|Description|
+  |:---|:---|
+  |`0`|Variable tile size, crop out the feature using the smallest fitting rectangle. This results in tiles
+  |`1`|Fixed tile size, crop fixed size tiles centered on the feature. The tile can be bigger or smaller than the feature of varying size, both in x and y. the ImageWidth and ImageHeight in the emd file are still passed and used as a maximum cropped size limit. If the feature is bigger than the defined ImageWidth/ImageHeight, the tiles are cropped the same way as in the "fixed tile size" option using the maximum cropped size limit.
+
+* ###### BlackenAroundFeature
+
+  > `Optional`. `Integer`. Default: `1`.
+
+  BlackenAroundFeature is a boolean value paramater (1 or 0) in the emd file, representing whether blacken the pixels outside the feature in each image tile.
+  |Value|Description|
+  |:---|:---|
+  |`0`|Not Blacken.
+  |`1`|Blacken.
+
 * ###### inputMask
 
     > `Optional`. `Boolean`. Default: `False`.
