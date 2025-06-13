@@ -244,6 +244,13 @@ A dictionary describing the configuration. These are the recognized attributes:
   |`0`|Not Blacken.
   |`1`|Blacken.
 
+* ###### supportsBandSelection
+
+    > `Optional`. `Boolean`. Default: `False`.
+
+    Indicates whether this function supports band selection or not. 
+    Set this attribute to `True` if you want the function to be applied to all the bands of the input raster and not just the visible/selected bands of the input raster.
+
 * ###### inputMask
 
     > `Optional`. `Boolean`. Default: `False`.
