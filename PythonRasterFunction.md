@@ -249,7 +249,7 @@ A dictionary describing the configuration. These are the recognized attributes:
     > `Optional`. `Boolean`. Default: `False`.
 
     Indicates whether this function supports band selection or not. 
-    Set this attribute to `True` if you want the function to be applied to all the bands of the input raster and not just the visible/selected bands of the input raster.
+    Set this attribute to `True` if you want the function to be applied to only selected/visible bands of the input raster and not all the bands of the input raster.
 
 * ###### inputMask
 
