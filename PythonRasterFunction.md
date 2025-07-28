@@ -537,53 +537,58 @@ A python raster function that doesn't actively modify output pixel values doesn'
 
 #### Arguments
 
->#####`tlc` 
->`Tuple(2 x Floats)`
+* ###### `tlc`
+    >`Tuple(2 x Floats)`
 
-representing the coordinates of the top-left corner of the pixel request.
+    representing the coordinates of the top-left corner of the pixel request.
  
->#####`shape`
->`Tuple(ints)` 
+* ###### `shape`
+    >`Tuple(ints)` 
   
-Represents the shape of ndarray that defines the output pixel block. 
-For a single-band pixel block, the tuple contains two ints (rows, columns). 
-For multi-band output raster, the tuple defines a three-dimensional array (bands, rows, columns).
-The shape associated with the outgoing pixel block and mask must match this argument's value.
+    Represents the shape of ndarray that defines the output pixel block. 
+    For a single-band pixel block, the tuple contains two ints (rows, columns). 
+    For multi-band output raster, the tuple defines a three-dimensional array (bands, rows, columns).
+    The shape associated with the outgoing pixel block and mask must match this argument's value.
 
->#####`props`
->`dictionary` 
+* ###### `props`
+    >`dictionary` 
 
-This argument contains properties that define the output raster from which 
-a pixel block&#8212;of dimension and location is defined by the `shape` and `tlc` arguments&#8212;is being requested.
+    This argument contains properties that define the output raster from which 
+    a pixel block&#8212;of dimension and location is defined by the `shape` and `tlc` arguments&#8212;is being requested.
 
-These are the available attributes in this dictionary:
+    These are the available attributes in this dictionary:
 
-* `extent`: `Tuple(4 x Floats)` representing XMin, YMin, XMax, YMax values of the output raster's map coordinates.
+     *   `extent`: `Tuple(4 x Floats)` representing XMin, YMin, XMax, YMax values of the output raster's map coordinates.
 
-* `pixelType`: `String` representation of pixel type of the raster. 
-These are the allowed values: {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} 
-as described [here](http://docs.scipy.org/doc/numpy/reference/arrays.interface.html)
+     *   `pixelType`: `String` representation of pixel type of the raster.  
+           These are the allowed values: {`t1`, `t2`, `t4`, `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `f4`, `f8`} 
+           as described [here](http://docs.scipy.org/doc/numpy/reference/arrays.interface.html)
 
-* `spatialReference`: `Integer` representing the EPSG code of the output raster's map coordinate system.
+     *   `spatialReference`: `Integer` representing the EPSG code of the output raster's map coordinate system.
 
-* `cellSize`: `Tuple(2 x Floats)` representing cell-size in the x- and y-direction.
+     *   `cellSize`: `Tuple(2 x Floats)` representing cell-size in the x- and y-direction.
 
-* `width`: `Integer` representing number of columns of pixels in the output raster.
+     *   `width`: `Integer` representing number of columns of pixels in the output raster.
 
-* `height`: `Integer` representing number of rows of pixels in the output raster.
+     *   `height`: `Integer` representing number of rows of pixels in the output raster.
 
-* `noData`: `Tuple(Numeric)` representing invalid or excluded value per band. 
+     *   `noData`: `Tuple(Numeric)` representing invalid or excluded value per band.
 
->#####`pixelBlocks`
-`dictionary` 
+     *   `multidimensionalDefinition`: `Tuple(Dictionaries)` representing the slice definition of the output raster.  
+          Example -  `({'variableName': 'water_temp', 'dimensionName': 'StdZ', 'isSlice': False, 'values': (minZVal, maxZVal)}, {'variableName': 'water_temp', 'dimensionName': 'StdTime', 'isSlice': False, 'values': (minTVal, maxTVal)})`
+       
 
-Keyword argument containing pixels and mask associated with each input raster.
+
+* ###### `pixelBlocks`
+    >`dictionary` 
+
+    Keyword argument containing pixels and mask associated with each input raster.
                             
-For a raster parameter with `dataType='raster'` and `name='x'`, `pixelBlocks['x_pixels']` and 
-`pixelBlocks['x_mask']` are numpy.ndarrays of pixel and mask values for that input raster. 
-For a parameter of type rasters where `dataType='rasters'`, these are tuples of ndarrays&#8212;one entry per raster.
+    For a raster parameter with `dataType='raster'` and `name='x'`, `pixelBlocks['x_pixels']` and 
+    `pixelBlocks['x_mask']` are numpy.ndarrays of pixel and mask values for that input raster. 
+     For a parameter of type rasters where `dataType='rasters'`, these are tuples of ndarrays&#8212;one entry per raster.
 
-The arrays are three-dimensional for multi-band rasters. 
+     The arrays are three-dimensional for multi-band rasters. 
 
 #### Note
 * The Python raster function assumes all arrays are c-contiguous. Non-c-contiguous arrays are not supported at this time. 
@@ -642,7 +647,7 @@ python raster function to invalidate or overwrite specific requests.
     Keyword argument containing all currently known metadata (or a subset as defined by the `names` tuple). 
 
     
-####Returns
+#### Returns
 The updated keyMetadata dictionary.
 
 A raster simple example of this method appears, again, in the [Windchill](https://github.com/Esri/raster-functions/blob/master/functions/Windchill.py#L58-L66) 
